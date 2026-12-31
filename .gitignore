@@ -1,0 +1,13 @@
+# External fetched sources & build intermediates
+OpenTaiko-0.5.4/
+native/src/
+native/build/
+native/lib/
+dist/
+assets/
+**/bin/
+**/obj/
+downloads/
+*.log
+.DS_Store
+Thumbs.db

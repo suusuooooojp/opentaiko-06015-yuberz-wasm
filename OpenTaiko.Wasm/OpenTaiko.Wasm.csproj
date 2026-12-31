@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RuntimeIdentifier>browser-wasm</RuntimeIdentifier>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <WasmBuildNative>true</WasmBuildNative>
+    <WasmMainJSPath>wwwroot/main.js</WasmMainJSPath>
+    <RunAOTCompilation>false</RunAOTCompilation>
+    <PublishTrimmed>false</PublishTrimmed>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <WasmEnableExceptionHandling>false</WasmEnableExceptionHandling>
+    <WasmNativeStrip>false</WasmNativeStrip>
+    <EmccExtraLDFlags>-sFULL_ES3=1 -sMAX_WEBGL_VERSION=2 -sMIN_WEBGL_VERSION=2 -sALLOW_MEMORY_GROWTH=1 -sSUPPORT_LONGJMP=emscripten -sDISABLE_EXCEPTION_CATCHING=0 -sEXPORTED_RUNTIME_METHODS=['FS','out','err','ccall','cwrap','setValue','getValue','UTF8ToString','UTF8ArrayToString','lengthBytesUTF8','stringToUTF8Array','FS_createPath','FS_createDataFile','removeRunDependency','addRunDependency','addFunction','safeSetTimeout','runtimeKeepalivePush','runtimeKeepalivePop','maybeExit','abort','wasmExports']</EmccExtraLDFlags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../FDK.Wasm/FDK.Wasm.csproj" />
+    <ProjectReference Include="../OpenTaiko.Core.Wasm/OpenTaiko.Core.Wasm.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="SkiaSharp" Version="2.88.8" />
+    <PackageReference Include="SkiaSharp.NativeAssets.WebAssembly" Version="2.88.8" />
+    <PackageReference Include="HarfBuzzSharp" Version="7.3.0.2" />
+    <PackageReference Include="HarfBuzzSharp.NativeAssets.WebAssembly" Version="7.3.0.2" />
+    <PackageReference Include="NLua" Version="1.7.3" />
+    <PackageReference Include="Microsoft.Data.Sqlite.Core" Version="8.0.10" />
+    <PackageReference Include="SQLitePCLRaw.core" Version="2.1.10" />
+    <PackageReference Include="SQLitePCLRaw.provider.e_sqlite3" Version="2.1.10" />
+    <PackageReference Include="ReadJEnc" Version="1.3.1.2" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <NativeFileReference Include="../native/lib/lua54.a" />
+    <NativeFileReference Include="../native/lib/e_sqlite3.a" />
+    <NativeFileReference Include="../native/lib/liblmdb.a" />
+    <NativeFileReference Include="../native/lib/lmdb_probe.o" />
+    <NativeFileReference Include="../native/lib/webgl2_bridge.o" />
+    <NativeFileReference Include="../native/lib/skia_compat.o" />
+    <NativeFileReference Include="$(NuGetPackageRoot)skiasharp.nativeassets.webassembly/2.88.8/build/netstandard1.0/libSkiaSharp.a/3.1.7/libSkiaSharp.a" />
+    <NativeFileReference Include="$(NuGetPackageRoot)harfbuzzsharp.nativeassets.webassembly/7.3.0.2/build/netstandard1.0/libHarfBuzzSharp.a/3.1.7/libHarfBuzzSharp.a" />
+  </ItemGroup>
+</Project>

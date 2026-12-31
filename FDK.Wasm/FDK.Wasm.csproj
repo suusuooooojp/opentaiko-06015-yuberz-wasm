@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Library</OutputType>
+    <BuildingAsLibrary>true</BuildingAsLibrary>
+    <AssemblyName>FDK</AssemblyName>
+    <RootNamespace>FDK</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <DefineConstants>$(DefineConstants);BROWSER;OTK_WASM</DefineConstants>
+    <NoWarn>$(NoWarn);CS0108;CS0109;CS0162;CS0168;CS0169;CS0219;CS0414;CS0618;CS0649;CS0659;CS0660;CS0661;CS8600;CS8601;CS8602;CS8603;CS8604;CS8605;CS8610;CS8618;CS8625;CS8629;CS8765;CA1416</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="../OpenTaiko-0.5.4/FDK19/コード/**/*.cs"
+             Exclude="../OpenTaiko-0.5.4/FDK19/コード/01.フレームワーク/DeviceSettings/ConversionMethods.cs;../OpenTaiko-0.5.4/FDK19/コード/01.フレームワーク/Enumeration/Enumeration9.cs;../OpenTaiko-0.5.4/FDK19/コード/03.サウンド/CSoundDeviceWASAPI.cs;../OpenTaiko-0.5.4/FDK19/コード/03.サウンド/CSoundDeviceASIO.cs;../OpenTaiko-0.5.4/FDK19/コード/05.DirectShow/CDirectShow.cs;../OpenTaiko-0.5.4/FDK19/コード/05.DirectShow/CDStoWAVFileImage.cs;../OpenTaiko-0.5.4/FDK19/コード/06.Tempo/CBeatDetect.cs"
+             Link="src/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="WebGL2Context.cs" />
+    <Compile Include="WebAudioHooks.cs" />
+    <Compile Include="BrowserInputBridge.cs" />
+    <Compile Include="Shims/**/*.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ReadJEnc" Version="1.3.1.2" />
+    <PackageReference Include="SkiaSharp" Version="2.88.8" />
+    <PackageReference Include="System.Security.Permissions" Version="8.0.0" />
+  </ItemGroup>
+</Project>
