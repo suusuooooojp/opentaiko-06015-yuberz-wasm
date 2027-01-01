@@ -1,4 +1,4 @@
-using SharpDX.Direct3D9;
+using SlimDX.Direct3D9;
 
 namespace SampleFramework {
     public class AdapterInfo9 {
@@ -47,13 +47,13 @@ namespace SampleFramework {
         public static DeviceInfo9 GetDeviceInfo(int adapter, DeviceType type) => new();
     }
     public static class ConversionMethods {
-        public static Format ToDirect3D9(SharpDX.DXGI.Format format) => Format.A8R8G8B8;
-        public static SharpDX.DXGI.Format ToDXGI(Format format) => SharpDX.DXGI.Format.R8G8B8A8_UNorm;
+        public static Format ToDirect3D9(SlimDX.DXGI.Format format) => Format.A8R8G8B8;
+        public static SlimDX.DXGI.Format ToDXGI(Format format) => SlimDX.DXGI.Format.R8G8B8A8_UNorm;
         public static int GetDepthBits(Format format) => 16;
         public static int GetStencilBits(Format format) => 0;
         public static int GetColorBits(Format format) => 32;
-        public static float GetRefreshRate(SharpDX.DXGI.Rational r) => r.Denominator > 0 ? (float)r.Numerator / r.Denominator : 60f;
-        public static SharpDX.DXGI.Rational GetRefreshRateRational(int rate) => new(rate, 1);
+        public static float GetRefreshRate(SlimDX.DXGI.Rational r) => r.Denominator > 0 ? (float)r.Numerator / r.Denominator : 60f;
+        public static SlimDX.DXGI.Rational GetRefreshRateRational(int rate) => new(rate, 1);
     }
 }
 

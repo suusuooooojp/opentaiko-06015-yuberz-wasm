@@ -3,19 +3,23 @@ using System.Runtime.InteropServices;
 using FDK;
 using SkiaSharp;
 
-namespace SharpDX {
-    public class SharpDXException : Exception {
+namespace SlimDX {
+    public class SlimDXException : Exception {
         public Result ResultCode { get; }
-        public SharpDXException(string msg = "") : base(msg) { }
-        public SharpDXException(Result code) : base(code.ToString()) { ResultCode = code; }
+        public SlimDXException(string msg = "") : base(msg) { }
+        public SlimDXException(Result code) : base(code.ToString()) { ResultCode = code; }
     }
 
+    public enum ResultWatchFlags { None = 0, AlwaysIgnore = 1, Throw = 2 }
     public struct Result {
         public int Code;
         public Result(int code) { Code = code; }
         public static readonly Result Ok = new(0);
+        public static Result Last { get; set; } = Ok;
         public bool Failure => Code < 0;
+        public bool IsFailure => Code < 0;
         public bool Success => Code >= 0;
+        public bool IsSuccess => Code >= 0;
         public static implicit operator int(Result r) => r.Code;
         public static implicit operator Result(int c) => new(c);
         public static Result GetResultFromWin32Error(int err) => new(err);
@@ -57,9 +61,16 @@ namespace SharpDX {
         public DataRectangle(IntPtr dataPointer, int pitch) {
             DataPointer = dataPointer;
             Pitch = pitch;
+            Data = new DataStream(dataPointer, Math.Max(1, pitch), true, true);
+        }
+        internal DataRectangle(IntPtr dataPointer, int pitch, long sizeInBytes) {
+            DataPointer = dataPointer;
+            Pitch = pitch;
+            Data = new DataStream(dataPointer, Math.Max(1, sizeInBytes), true, true);
         }
         public IntPtr DataPointer { get; set; }
         public int Pitch { get; set; }
+        public DataStream Data { get; set; }
     }
 
     public class DataStream : Stream {
@@ -69,7 +80,9 @@ namespace SharpDX {
         public DataStream(int sizeInBytes, bool canRead, bool canWrite) {
             _buffer = new byte[Math.Max(1, sizeInBytes)];
         }
+        private IntPtr _userPtr;
         public DataStream(IntPtr userBuffer, long sizeInBytes, bool canRead, bool canWrite) {
+            _userPtr = userBuffer;
             _buffer = new byte[Math.Max(1, (int)sizeInBytes)];
         }
         public override bool CanRead => true;
@@ -92,6 +105,21 @@ namespace SharpDX {
             int n = (int)Math.Min(count, _buffer.Length - _pos);
             if (n > 0) { Array.Copy(buffer, offset, _buffer, _pos, n); _pos += n; }
         }
+        public unsafe void WriteRange(IntPtr src, int count) {
+            if (src == IntPtr.Zero || count <= 0) return;
+            if (_userPtr != IntPtr.Zero) {
+                int n = Math.Min(count, _buffer.Length - (int)_pos);
+                if (n > 0) {
+                    // SystemDrawingShims Bitmap is already SKColorType.Rgba8888
+                    Buffer.MemoryCopy((void*)src, (byte*)_userPtr + (int)_pos, _buffer.Length - (int)_pos, n);
+                    _pos += n;
+                }
+                return;
+            }
+            if (_buffer.Length < _pos + count) Array.Resize(ref _buffer, (int)_pos + count);
+            Marshal.Copy(src, _buffer, (int)_pos, count);
+            _pos += count;
+        }
         public void WriteRange<T>(T[] data) where T : unmanaged {
             var bytes = MemoryMarshal.AsBytes(data.AsSpan());
             int n = Math.Min(bytes.Length, _buffer.Length - (int)_pos);
@@ -107,6 +135,8 @@ namespace SharpDX {
     public static class Configuration {
         public static bool EnableObjectTracking { get; set; }
         public static bool DetectDoubleDispose { get; set; }
+        public static bool ThrowOnError { get; set; }
+        public static void AddResultWatch(Result code, ResultWatchFlags flags) { }
     }
 
     [StructLayout(LayoutKind.Sequential)]
@@ -156,19 +186,6 @@ namespace SharpDX {
         public static bool operator !=(Vector4 a, Vector4 b) => !(a == b);
     }
 
-    [StructLayout(LayoutKind.Sequential)]
-    public struct Color {
-        public byte R, G, B, A;
-        public Color(byte r, byte g, byte b, byte a) { R = r; G = g; B = b; A = a; }
-        public static readonly Color Black = new(0, 0, 0, 255);
-        public static readonly Color White = new(255, 255, 255, 255);
-        public static readonly Color Transparent = new(0, 0, 0, 0);
-        public int ToBgra() => (A << 24) | (R << 16) | (G << 8) | B;
-        public static implicit operator SharpDX.Mathematics.Interop.RawColorBGRA(Color c) => new(c.B, c.G, c.R, c.A);
-    }
-
-    public struct Point { public int X, Y; public Point(int x, int y) { X = x; Y = y; } }
-    public struct Rectangle { public int Left, Top, Right, Bottom; public int X => Left; public int Y => Top; public int Width => Right - Left; public int Height => Bottom - Top; public Rectangle(int x, int y, int w, int h) { Left = x; Top = y; Right = x + w; Bottom = y + h; } }
     public struct ColorBGRA {
         public byte B, G, R, A;
         public ColorBGRA(byte r, byte g, byte b, byte a) { R = r; G = g; B = b; A = a; }
@@ -179,14 +196,17 @@ namespace SharpDX {
     public struct Color4 {
         public float Red, Green, Blue, Alpha;
         public Color4(float r, float g, float b, float a) { Red = r; Green = g; Blue = b; Alpha = a; }
+        public Color4(float r, float g, float b) { Red = r; Green = g; Blue = b; Alpha = 1f; }
+        public int ToArgb() => ToBgra();
         public Color4(int argb) {
             Alpha = ((argb >> 24) & 0xFF) / 255f;
             Red = ((argb >> 16) & 0xFF) / 255f;
             Green = ((argb >> 8) & 0xFF) / 255f;
             Blue = (argb & 0xFF) / 255f;
         }
-        public static implicit operator Color4(SharpDX.Mathematics.Interop.RawColor4 r) => new(r.R, r.G, r.B, r.A);
-        public static implicit operator SharpDX.Mathematics.Interop.RawColor4(Color4 c) => new(c.Red, c.Green, c.Blue, c.Alpha);
+        public static implicit operator Color4(System.Drawing.Color c) => new(c.R / 255f, c.G / 255f, c.B / 255f, c.A / 255f);
+        public static implicit operator Color4(SlimDX.Mathematics.Interop.RawColor4 r) => new(r.R, r.G, r.B, r.A);
+        public static implicit operator SlimDX.Mathematics.Interop.RawColor4(Color4 c) => new(c.Red, c.Green, c.Blue, c.Alpha);
         public int ToBgra() => ((int)(Alpha * 255) << 24) | ((int)(Red * 255) << 16) | ((int)(Green * 255) << 8) | (int)(Blue * 255);
     }
 
@@ -257,7 +277,7 @@ namespace SharpDX {
     }
 }
 
-namespace SharpDX.Mathematics.Interop {
+namespace SlimDX.Mathematics.Interop {
     [StructLayout(LayoutKind.Sequential)]
     public struct RawColor4 {
         public float R, G, B, A;
@@ -283,7 +303,7 @@ namespace SharpDX.Mathematics.Interop {
     }
 }
 
-namespace SharpDX.Multimedia {
+namespace SlimDX.Multimedia {
     public class WaveFormat : WaveFormatClass {
         public WaveFormat() { }
         public WaveFormat(int rate, int bits, int channels) {
@@ -296,7 +316,7 @@ namespace SharpDX.Multimedia {
     }
 }
 
-namespace SharpDX.Direct3D9 {
+namespace SlimDX.Direct3D9 {
     public enum Format {
         Unknown = 0, Oem102 = 86, AbntC1 = 115, AbntC2 = 126, R8G8B8 = 20, A8R8G8B8 = 21, X8R8G8B8 = 22, R5G6B5 = 23,
         X1R5G5B5 = 24, A1R5G5B5 = 25, A4R4G4B4 = 26, A8 = 28, A8B8G8R8 = 32,
@@ -308,6 +328,13 @@ namespace SharpDX.Direct3D9 {
     [Flags] public enum LockFlags { None = 0, ReadOnly = 16, Discard = 8192, NoOverwrite = 4096 }
     public enum PrimitiveType { PointList = 1, LineList = 2, LineStrip = 3, TriangleList = 4, TriangleStrip = 5, TriangleFan = 6 }
     [Flags] public enum ClearFlags { Target = 1, ZBuffer = 2, Stencil = 4 }
+    public struct Viewport {
+        public int X, Y, Width, Height;
+        public float MinZ, MaxZ;
+        public Viewport(int x, int y, int width, int height, float minZ = 0f, float maxZ = 1f) { X = x; Y = y; Width = width; Height = height; MinZ = minZ; MaxZ = maxZ; }
+        public static implicit operator SlimDX.Mathematics.Interop.RawViewport(Viewport v) => new() { X = v.X, Y = v.Y, Width = v.Width, Height = v.Height, MinDepth = v.MinZ, MaxDepth = v.MaxZ };
+        public static implicit operator Viewport(SlimDX.Mathematics.Interop.RawViewport v) => new(v.X, v.Y, v.Width, v.Height, v.MinDepth, v.MaxDepth);
+    }
     public enum DeviceType { Hardware = 1, Reference = 2, Software = 3, NullReference = 4 }
     [Flags] public enum CreateFlags {
         HardwareVertexProcessing = 0x40, SoftwareVertexProcessing = 0x20, MixedVertexProcessing = 0x80,
@@ -356,6 +383,11 @@ namespace SharpDX.Direct3D9 {
         public static readonly Result Success = new(0);
         public static readonly Result DeviceLost = new(-2005530520);
         public static readonly Result DeviceNotReset = new(-2005530519);
+        public static readonly Result WasStillDrawing = new(-2005532292);
+    }
+    public class Direct3D9Exception : SlimDXException {
+        public Direct3D9Exception(string msg = "") : base(msg) { }
+        public Direct3D9Exception(Result code) : base(code) { }
     }
     public enum DeclarationType { Float1 = 0, Float2 = 1, Float3 = 2, Float4 = 3, Color = 4, Ubyte4 = 5, Short2 = 6, Short4 = 7, UByte4N = 8, Short2N = 9, Short4N = 10 }
     public enum DeclarationMethod { Default = 0 }
@@ -408,24 +440,29 @@ namespace SharpDX.Direct3D9 {
         }
     }
 
-    public struct PresentParameters {
+    public class PresentParameters {
         public int BackBufferWidth, BackBufferHeight;
-        public Format BackBufferFormat;
-        public int BackBufferCount;
+        public Format BackBufferFormat = Format.A8R8G8B8;
+        public int BackBufferCount = 1;
         public MultisampleType MultiSampleType;
+        public MultisampleType Multisample { get => MultiSampleType; set => MultiSampleType = value; }
         public int MultiSampleQuality;
-        public SwapEffect SwapEffect;
+        public int MultisampleQuality { get => MultiSampleQuality; set => MultiSampleQuality = value; }
+        public SwapEffect SwapEffect = SwapEffect.Discard;
         public IntPtr DeviceWindowHandle;
-        public bool Windowed;
+        public bool Windowed = true;
         public bool EnableAutoDepthStencil;
         public Format AutoDepthStencilFormat;
         public PresentFlags PresentFlags;
         public int FullScreenRefreshRateInHz;
+        public int FullScreenRefreshRateInHertz { get => FullScreenRefreshRateInHz; set => FullScreenRefreshRateInHz = value; }
         public PresentInterval PresentationInterval;
+        public PresentParameters() { }
         public PresentParameters(int w, int h) {
             BackBufferWidth = w; BackBufferHeight = h; BackBufferFormat = Format.A8R8G8B8;
             BackBufferCount = 1; Windowed = true; SwapEffect = SwapEffect.Discard;
         }
+        public PresentParameters Clone() => (PresentParameters)MemberwiseClone();
     }
 
     public struct Capabilities {
@@ -499,8 +536,8 @@ namespace SharpDX.Direct3D9 {
         public DataRectangle LockRectangle(LockFlags flags) => new(IntPtr.Zero, 0);
         public void UnlockRectangle() { }
         public static void FromSurface(Surface dest, Surface src) { }
-        public static void FromSurface(Surface dest, SharpDX.Mathematics.Interop.RawRectangle? destRect, Surface src, SharpDX.Mathematics.Interop.RawRectangle? srcRect, Filter filter, int colorKey) { }
-        public static void FromSurface(Surface dest, Surface src, Filter filter, int colorKey) { }
+        public static void FromSurface(Surface dest, SlimDX.Mathematics.Interop.RawRectangle? destRect, Surface src, SlimDX.Mathematics.Interop.RawRectangle? srcRect, Filter filter, int colorKey) { }
+        public static Result FromSurface(Surface dest, Surface src, Filter filter, int colorKey) => Result.Ok;
         public static void ToFile(Surface surface, string filename, ImageFileFormat format) { }
         public static Surface CreateOffscreenPlain(Device device, int width, int height, Format format, Pool pool) => new() { Description = new SurfaceDescription { Width = width, Height = height, Format = format, Pool = pool } };
     }
@@ -523,6 +560,13 @@ namespace SharpDX.Direct3D9 {
             Height = Math.Max(1, height);
             _cpuPixels = rgba;
             Upload();
+            if (GlTexture != 0) _cpuPixels = null;
+        }
+
+        internal Texture(int width, int height, uint glTex) {
+            Width = Math.Max(1, width);
+            Height = Math.Max(1, height);
+            GlTexture = glTex;
         }
 
         internal unsafe void Upload() {
@@ -549,7 +593,7 @@ namespace SharpDX.Direct3D9 {
             var h = GCHandle.Alloc(_cpuPixels, GCHandleType.Pinned);
             _lockedPtr = h.AddrOfPinnedObject();
             _pinnedHandle = h;
-            return new DataRectangle(_lockedPtr, Width * 4);
+            return new DataRectangle(_lockedPtr, Width * 4, _cpuPixels.Length);
         }
 
         public DataRectangle LockRectangle(int level, LockFlags flags, out DataStream stream) {
@@ -566,29 +610,56 @@ namespace SharpDX.Direct3D9 {
                 _pinnedHandle = default;
             }
             Upload();
+            if (GlTexture != 0) _cpuPixels = null;
         }
 
-        public static Texture FromMemory(Device device, byte[] buffer, int width, int height, int mipLevels, Usage usage, Format format, Pool pool, Filter filter, Filter mipFilter, int colorKey, out ImageInformation imageInfo) {
+        public static unsafe Texture FromMemory(Device device, byte[] buffer, int width, int height, int mipLevels, Usage usage, Format format, Pool pool, Filter filter, Filter mipFilter, int colorKey, out ImageInformation imageInfo) {
             using var decoded = SKBitmap.Decode(buffer);
-            if (decoded != null) {
-                int w = decoded.Width, h = decoded.Height;
-                using var rgba = new SKBitmap(w, h, SKColorType.Rgba8888, SKAlphaType.Unpremul);
-                if (!decoded.CopyTo(rgba, SKColorType.Rgba8888)) {
-                    using var c = new SKCanvas(rgba);
-                    c.DrawBitmap(decoded, 0, 0);
+            if (decoded != null && decoded.Width > 0 && decoded.Height > 0) {
+                int origW = decoded.Width, origH = decoded.Height;
+                int maxDim = 4096;
+                SKBitmap? scaled = null;
+                SKBitmap src = decoded;
+                if (origW > maxDim || origH > maxDim) {
+                    float scale = Math.Min((float)maxDim / origW, (float)maxDim / origH);
+                    int nw = Math.Max(1, (int)(origW * scale));
+                    int nh = Math.Max(1, (int)(origH * scale));
+                    scaled = decoded.Resize(new SKImageInfo(nw, nh, SKColorType.Rgba8888, SKAlphaType.Unpremul), SKFilterQuality.Medium);
+                    if (scaled != null) src = scaled;
                 }
-                var bytes = new byte[w * h * 4];
-                Marshal.Copy(rgba.GetPixels(), bytes, 0, bytes.Length);
-                if (colorKey != 0) {
-                    byte kr = (byte)((colorKey >> 16) & 0xFF);
-                    byte kg = (byte)((colorKey >> 8) & 0xFF);
-                    byte kb = (byte)(colorKey & 0xFF);
-                    for (int i = 0; i < bytes.Length; i += 4) {
-                        if (bytes[i] == kr && bytes[i + 1] == kg && bytes[i + 2] == kb) bytes[i + 3] = 0;
+                try {
+                    int w = src.Width, h = src.Height;
+                    using var rgba = (src.ColorType == SKColorType.Rgba8888 && src.AlphaType == SKAlphaType.Unpremul)
+                        ? null
+                        : new SKBitmap(w, h, SKColorType.Rgba8888, SKAlphaType.Unpremul);
+                    SKBitmap finalBmp = src;
+                    if (rgba != null) {
+                        if (!src.CopyTo(rgba, SKColorType.Rgba8888)) {
+                            using var c = new SKCanvas(rgba);
+                            c.DrawBitmap(src, 0, 0);
+                        }
+                        finalBmp = rgba;
                     }
+                    IntPtr ptr = finalBmp.GetPixels();
+                    if (colorKey != 0 && ptr != IntPtr.Zero) {
+                        byte kr = (byte)((colorKey >> 16) & 0xFF);
+                        byte kg = (byte)((colorKey >> 8) & 0xFF);
+                        byte kb = (byte)(colorKey & 0xFF);
+                        byte* p = (byte*)ptr;
+                        int len = w * h * 4;
+                        for (int i = 0; i < len; i += 4) {
+                            if (p[i] == kr && p[i + 1] == kg && p[i + 2] == kb) p[i + 3] = 0;
+                        }
+                    }
+                    imageInfo = new ImageInformation { Width = origW, Height = origH, Format = Format.A8R8G8B8, MipLevels = 1, ResourceType = ResourceType.Texture };
+                    if (WebGL2Bridge.Initialized && ptr != IntPtr.Zero) {
+                        uint glTex = WebGL2Bridge.CreateTextureRgba(w, h, ptr);
+                        return new Texture(w, h, glTex);
+                    }
+                    return new Texture(1, 1, new byte[4]);
+                } finally {
+                    scaled?.Dispose();
                 }
-                imageInfo = new ImageInformation { Width = w, Height = h, Format = Format.A8R8G8B8, MipLevels = 1, ResourceType = ResourceType.Texture };
-                return new Texture(w, h, bytes);
             }
             imageInfo = new ImageInformation { Width = 1, Height = 1, Format = Format.A8R8G8B8, MipLevels = 1, ResourceType = ResourceType.Texture };
             return new Texture(1, 1, new byte[4]);
@@ -655,6 +726,8 @@ namespace SharpDX.Direct3D9 {
         public void Issue(int flags) { }
         public void Issue(Issue flags) { }
         public bool GetData<T>(out T data, bool flush) where T : struct { data = default; return true; }
+        public bool GetData<T>(out T data) where T : struct { data = default; return true; }
+        public T GetData<T>(bool flush) where T : struct => default;
     }
 
     public class VertexBuffer : ComObject {
@@ -670,40 +743,49 @@ namespace SharpDX.Direct3D9 {
         private BlendOperation _blendOp = BlendOperation.Add;
         private int _linearFilter = 1;
         public VertexFormat VertexFormat { get; set; }
-        public SharpDX.Mathematics.Interop.RawViewport Viewport { get; set; } = new() { Width = 1280, Height = 720 };
+        public SlimDX.Mathematics.Interop.RawViewport Viewport { get; set; } = new() { Width = 1280, Height = 720 };
         public Capabilities Capabilities => Capabilities.Default;
         public Result TestCooperativeLevel() => Result.Ok;
         public bool ShowCursor { get; set; }
+        public object? Tag { get; set; }
 
         public Device(Direct3D d3d, int adapter, DeviceType type, IntPtr hwnd, CreateFlags flags, params PresentParameters[] pp) { }
 
-        public void BeginScene() { }
-        public void EndScene() { WebGL2Bridge.EndFrame(); }
-        public void Present() { WebGL2Bridge.EndFrame(); }
-        public void Present(IntPtr destWindow) { Present(); }
-        public void Reset(params PresentParameters[] pp) { }
-        public void Clear(ClearFlags flags, SharpDX.Mathematics.Interop.RawColorBGRA color, float zdepth, int stencil) {
+        public Result BeginScene() => Result.Ok;
+        public Result EndScene() { WebGL2Bridge.EndFrame(); return Result.Ok; }
+        public Result Present() { WebGL2Bridge.EndFrame(); return Result.Ok; }
+        public Result Present(IntPtr destWindow) => Present();
+        public Result Reset(params PresentParameters[] pp) => Result.Ok;
+        public Result Clear(ClearFlags flags, SlimDX.Mathematics.Interop.RawColorBGRA color, float zdepth, int stencil) {
             WebGL2Bridge.Clear(color.R / 255f, color.G / 255f, color.B / 255f, color.A / 255f);
+            return Result.Ok;
         }
-        public void Clear(ClearFlags flags, int color, float zdepth, int stencil) {
+        public Result Clear(ClearFlags flags, Color4 color, float zdepth, int stencil) {
+            WebGL2Bridge.Clear(color.Red, color.Green, color.Blue, color.Alpha);
+            return Result.Ok;
+        }
+        public Result Clear(ClearFlags flags, int color, float zdepth, int stencil) {
             WebGL2Bridge.Clear(((color >> 16) & 0xFF) / 255f, ((color >> 8) & 0xFF) / 255f, (color & 0xFF) / 255f, ((color >> 24) & 0xFF) / 255f);
+            return Result.Ok;
         }
 
-        public void SetTexture(int stage, BaseTexture? texture) {
+        public Result SetTexture(int stage, BaseTexture? texture) {
             if (stage == 0) _currentTex = texture;
+            return Result.Ok;
         }
 
-        public void SetTextureStageState(int stage, TextureStage state, int value) { }
-        public void SetTextureStageState(int stage, TextureStage state, TextureOperation value) { }
-        public void SetTextureStageState(int stage, TextureStage state, TextureArgument value) { }
+        public Result SetTextureStageState(int stage, TextureStage state, int value) => Result.Ok;
+        public Result SetTextureStageState(int stage, TextureStage state, TextureOperation value) => Result.Ok;
+        public Result SetTextureStageState(int stage, TextureStage state, TextureArgument value) => Result.Ok;
 
-        public void SetSamplerState(int sampler, SamplerState state, int value) {
+        public Result SetSamplerState(int sampler, SamplerState state, int value) {
             if (sampler == 0 && (state == SamplerState.MagFilter || state == SamplerState.MinFilter)) {
                 _linearFilter = value == (int)TextureFilter.Point ? 0 : 1;
             }
+            return Result.Ok;
         }
-        public void SetSamplerState(int sampler, SamplerState state, TextureFilter value) => SetSamplerState(sampler, state, (int)value);
-        public void SetSamplerState(int sampler, SamplerState state, TextureAddress value) { }
+        public Result SetSamplerState(int sampler, SamplerState state, TextureFilter value) => SetSamplerState(sampler, state, (int)value);
+        public Result SetSamplerState(int sampler, SamplerState state, TextureAddress value) => Result.Ok;
 
         private void UpdateBlendMode() {
             if (!_alphaBlend) { _blendMode = 5; }
@@ -715,42 +797,44 @@ namespace SharpDX.Direct3D9 {
             WebGL2Bridge.SetBlend(_blendMode);
         }
 
-        public void SetRenderState<T>(RenderState state, T value) where T : struct { if (value is bool b) SetRenderState(state, b); else if (value is int i) SetRenderState(state, i); }
-        public void SetRenderState(RenderState state, bool value) {
+        public Result SetRenderState<T>(RenderState state, T value) { if (value is bool b) return SetRenderState(state, b); if (value is int i) return SetRenderState(state, i); return Result.Ok; }
+        public Result SetRenderState(RenderState state, bool value) {
             if (state == RenderState.AlphaBlendEnable) { _alphaBlend = value; UpdateBlendMode(); }
+            return Result.Ok;
         }
-        public void SetRenderState(RenderState state, int value) {
+        public Result SetRenderState(RenderState state, int value) {
             switch (state) {
                 case RenderState.AlphaBlendEnable: _alphaBlend = value != 0; UpdateBlendMode(); break;
                 case RenderState.SourceBlend: _srcBlend = (Blend)value; UpdateBlendMode(); break;
                 case RenderState.DestinationBlend: _dstBlend = (Blend)value; UpdateBlendMode(); break;
                 case RenderState.BlendOperation: _blendOp = (BlendOperation)value; UpdateBlendMode(); break;
             }
+            return Result.Ok;
         }
-        public void SetRenderState(RenderState state, Blend value) => SetRenderState(state, (int)value);
-        public void SetRenderState(RenderState state, BlendOperation value) => SetRenderState(state, (int)value);
-        public void SetRenderState(RenderState state, Cull value) { }
-        public void SetRenderState(RenderState state, Compare value) { }
-        public void SetRenderState(RenderState state, FillMode value) { }
+        public Result SetRenderState(RenderState state, Blend value) => SetRenderState(state, (int)value);
+        public Result SetRenderState(RenderState state, BlendOperation value) => SetRenderState(state, (int)value);
+        public Result SetRenderState(RenderState state, Cull value) => Result.Ok;
+        public Result SetRenderState(RenderState state, Compare value) => Result.Ok;
+        public Result SetRenderState(RenderState state, FillMode value) => Result.Ok;
 
-        public void SetTransform(TransformState state, Matrix matrix) { }
-        public void SetRenderTarget(int index, Surface? surface) { }
+        public Result SetTransform(TransformState state, Matrix matrix) => Result.Ok;
+        public Result SetRenderTarget(int index, Surface? surface) => Result.Ok;
         public Surface GetRenderTarget(int index) => new();
         public Surface GetBackBuffer(int swapChain, int backBuffer) => new();
         public Surface GetBackBuffer(int swapChain, int backBuffer, BackBufferType type) => new();
-        public void UpdateSurface(Surface src, SharpDX.Rectangle? srcRect, Surface dst, SharpDX.Point? destPt) { }
-        public void StretchRectangle(Surface src, Surface dst, TextureFilter filter) { }
-        public void StretchRectangle(Surface src, SharpDX.Mathematics.Interop.RawRectangle? srcRect, Surface dst, SharpDX.Mathematics.Interop.RawRectangle? dstRect, TextureFilter filter) { }
+        public Result UpdateSurface(Surface src, System.Drawing.Rectangle? srcRect, Surface dst, System.Drawing.Point? destPt) => Result.Ok;
+        public Result StretchRectangle(Surface src, Surface dst, TextureFilter filter) => Result.Ok;
+        public Result StretchRectangle(Surface src, SlimDX.Mathematics.Interop.RawRectangle? srcRect, Surface dst, SlimDX.Mathematics.Interop.RawRectangle? dstRect, TextureFilter filter) => Result.Ok;
         public bool CheckDeviceFormat(int adapter, DeviceType type, Format afmt, Usage usage, ResourceType rtype, Format cfmt) => true;
 
         // Fast direct quad submission from FDK19's CTexture (TransformedColoredTexturedVertex layout:
         // float X, Y, Z, Rhw; int Color; float U, V  => 28 bytes!)
-        public void DrawUserPrimitives<T>(PrimitiveType primitiveType, int startIndex, int primitiveCount, T[] data) where T : struct {
-            DrawUserPrimitives(primitiveType, primitiveCount, data);
+        public Result DrawUserPrimitives<T>(PrimitiveType primitiveType, int startIndex, int primitiveCount, T[] data) where T : struct {
+            return DrawUserPrimitives(primitiveType, primitiveCount, data);
         }
 
-        public unsafe void DrawUserPrimitives<T>(PrimitiveType primitiveType, int primitiveCount, T[] data) where T : struct {
-            if (data == null || data.Length < 4 || primitiveType != PrimitiveType.TriangleStrip) return;
+        public unsafe Result DrawUserPrimitives<T>(PrimitiveType primitiveType, int primitiveCount, T[] data) where T : struct {
+            if (data == null || data.Length < 4 || primitiveType != PrimitiveType.TriangleStrip) return Result.Ok;
             int stride = Marshal.SizeOf<T>();
             if (stride == 28) {
                 var handle = GCHandle.Alloc(data, GCHandleType.Pinned);
@@ -780,6 +864,7 @@ namespace SharpDX.Direct3D9 {
                     handle.Free();
                 }
             }
+            return Result.Ok;
         }
     }
 
@@ -789,7 +874,7 @@ namespace SharpDX.Direct3D9 {
     }
 }
 
-namespace SharpDX.DirectInput {
+namespace SlimDX.DirectInput {
     public enum Key {
         Unknown = 0, Oem102 = 86, AbntC1 = 115, AbntC2 = 126, Escape = 1, D1 = 2, D2 = 3, D3 = 4, D4 = 5, D5 = 6, D6 = 7, D7 = 8, D8 = 9, D9 = 10, D0 = 11,
         Minus = 12, Equals = 13, Back = 14, Tab = 15, Q = 16, W = 17, E = 18, R = 19, T = 20, Y = 21, U = 22, I = 23, O = 24, P = 25,
@@ -803,7 +888,7 @@ namespace SharpDX.DirectInput {
         NumberPadEquals = 141, PreviousTrack = 144, AT = 145, Colon = 146, Underline = 147, Kanji = 148, Stop = 149, AX = 150, Unlabeled = 151,
         NextTrack = 153, NumberPadEnter = 156, RightControl = 157, Mute = 160, Calculator = 161, PlayPause = 162, MediaStop = 164,
         VolumeDown = 174, VolumeUp = 176, WebHome = 178, NumberPadComma = 179, Divide = 181, PrintScreen = 183, RightAlt = 184, Pause = 197,
-        Home = 199, Up = 200, PageUp = 201, Left = 203, Right = 205, End = 207, Down = 208, PageDown = 209, Insert = 210, Delete = 211,
+        Home = 199, Up = 200, PageUp = 201, Left = 203, LeftArrow = 203, Right = 205, RightArrow = 205, End = 207, Down = 208, PageDown = 209, Insert = 210, Delete = 211,
         LeftWindowsKey = 219, RightWindowsKey = 220, Applications = 221, Power = 222, Sleep = 223, Wake = 227,
         WebSearch = 229, WebFavorites = 230, WebRefresh = 231, WebStop = 232, WebForward = 233, WebBack = 234, MyComputer = 235, Mail = 236, MediaSelect = 237
     }
@@ -899,7 +984,7 @@ namespace SharpDX.DirectInput {
     }
 }
 
-namespace SharpDX.DXGI {
+namespace SlimDX.DXGI {
     public enum Format {
         Unknown = 0, Oem102 = 86, AbntC1 = 115, AbntC2 = 126, R8G8B8A8_UNorm = 28, B8G8R8A8_UNorm = 87, R16G16B16A16_Float = 10,
         D24_UNorm_S8_UInt = 45, D32_Float = 40
@@ -911,7 +996,7 @@ namespace SharpDX.DXGI {
     }
 }
 
-namespace SharpDX.DirectSound {
+namespace SlimDX.DirectSound {
     public enum CooperativeLevel { Normal = 1, Priority = 2, Exclusive = 3, WritePrimary = 4 }
     [Flags] public enum BufferFlags {
         None = 0, GlobalFocus = 0x8000, ControlVolume = 0x80, ControlPan = 0x40,
@@ -924,7 +1009,7 @@ namespace SharpDX.DirectSound {
     public class SoundBufferDescription {
         public BufferFlags Flags { get; set; }
         public int BufferBytes { get; set; }
-        public SharpDX.Multimedia.WaveFormat Format { get; set; } = new();
+        public SlimDX.Multimedia.WaveFormat Format { get; set; } = new();
     }
     public class SoundBuffer : IDisposable {
         public int CurrentPosition { get; set; }

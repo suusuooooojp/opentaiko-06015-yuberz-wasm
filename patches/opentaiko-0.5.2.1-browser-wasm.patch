@@ -82,15 +82,9 @@ index d9e9fbb..968b32c 100644
  		[StructLayout( LayoutKind.Sequential )]
  		protected struct TimeCaps
 diff --git "a/FDK19/\343\202\263\343\203\274\343\203\211/00.\345\205\261\351\200\232/CWin32.cs" "b/FDK19/\343\202\263\343\203\274\343\203\211/00.\345\205\261\351\200\232/CWin32.cs"
-index 8af9cdd..4c1e0f3 100644
+index 94b272f..4c1e0f3 100644
 --- "a/FDK19/\343\202\263\343\203\274\343\203\211/00.\345\205\261\351\200\232/CWin32.cs"
 +++ "b/FDK19/\343\202\263\343\203\274\343\203\211/00.\345\205\261\351\200\232/CWin32.cs"
-@@ -1,4 +1,4 @@
--﻿using System;
-+using System;
- using System.Collections.Generic;
- using System.Text;
- using System.Runtime.InteropServices;
 @@ -322,6 +322,34 @@ namespace FDK
  
  		#region [ Win32 関数 ]
@@ -135,7 +129,7 @@ index 8af9cdd..4c1e0f3 100644
  		#endregion
  
 diff --git "a/FDK19/\343\202\263\343\203\274\343\203\211/01.\343\203\225\343\203\254\343\203\274\343\203\240\343\203\257\343\203\274\343\202\257/Core/Game.cs" "b/FDK19/\343\202\263\343\203\274\343\203\211/01.\343\203\225\343\203\254\343\203\274\343\203\240\343\203\257\343\203\274\343\202\257/Core/Game.cs"
-index f583833..29d315e 100644
+index 64932ff..3e5577e 100644
 --- "a/FDK19/\343\202\263\343\203\274\343\203\211/01.\343\203\225\343\203\254\343\203\274\343\203\240\343\203\257\343\203\274\343\202\257/Core/Game.cs"
 +++ "b/FDK19/\343\202\263\343\203\274\343\203\211/01.\343\203\225\343\203\254\343\203\274\343\203\240\343\203\257\343\203\274\343\202\257/Core/Game.cs"
 @@ -1,4 +1,4 @@
@@ -166,7 +160,7 @@ index f583833..29d315e 100644
          {
              IsRunning = true;
 diff --git "a/FDK19/\343\202\263\343\203\274\343\203\211/01.\343\203\225\343\203\254\343\203\274\343\203\240\343\203\257\343\203\274\343\202\257/Core/GameWindow.cs" "b/FDK19/\343\202\263\343\203\274\343\203\211/01.\343\203\225\343\203\254\343\203\274\343\203\240\343\203\257\343\203\274\343\202\257/Core/GameWindow.cs"
-index 5abd21e..d0d1efc 100644
+index e4cf150..3b514cc 100644
 --- "a/FDK19/\343\202\263\343\203\274\343\203\211/01.\343\203\225\343\203\254\343\203\274\343\203\240\343\203\257\343\203\274\343\202\257/Core/GameWindow.cs"
 +++ "b/FDK19/\343\202\263\343\203\274\343\203\211/01.\343\203\225\343\203\254\343\203\274\343\203\240\343\203\257\343\203\274\343\202\257/Core/GameWindow.cs"
 @@ -1,4 +1,4 @@
@@ -175,7 +169,7 @@ index 5abd21e..d0d1efc 100644
  * Copyright (c) 2007-2009 SlimDX Group
  * 
  * Permission is hereby granted, free of charge, to any person obtaining a copy
-@@ -608,10 +608,15 @@ namespace SampleFramework
+@@ -596,10 +596,15 @@ namespace SampleFramework
  			public IntPtr hbmpItem;
  		}
  
@@ -244,17 +238,40 @@ index 6cd66ec..d20e8d1 100644
  
          public static Rectangle GetClientRectangle(IntPtr handle)
          {
-diff --git "a/FDK19/\343\202\263\343\203\274\343\203\211/02.\345\205\245\345\212\233/CInputKeyboard.cs" "b/FDK19/\343\202\263\343\203\274\343\203\211/02.\345\205\245\345\212\233/CInputKeyboard.cs"
-index 44d4960..cfdf3cf 100644
---- "a/FDK19/\343\202\263\343\203\274\343\203\211/02.\345\205\245\345\212\233/CInputKeyboard.cs"
-+++ "b/FDK19/\343\202\263\343\203\274\343\203\211/02.\345\205\245\345\212\233/CInputKeyboard.cs"
-@@ -1,4 +1,4 @@
--﻿using System;
-+using System;
+diff --git "a/FDK19/\343\202\263\343\203\274\343\203\211/02.\345\205\245\345\212\233/CInputJoystick.cs" "b/FDK19/\343\202\263\343\203\274\343\203\211/02.\345\205\245\345\212\233/CInputJoystick.cs"
+index 90889d5..9dae677 100644
+--- "a/FDK19/\343\202\263\343\203\274\343\203\211/02.\345\205\245\345\212\233/CInputJoystick.cs"
++++ "b/FDK19/\343\202\263\343\203\274\343\203\211/02.\345\205\245\345\212\233/CInputJoystick.cs"
+@@ -2,8 +2,8 @@ using System;
  using System.Collections.Generic;
  using System.Text;
  using System.Diagnostics;
-@@ -64,6 +64,14 @@ namespace FDK
+-using SharpDX;
+-using SharpDX.DirectInput;
++using SlimDX;
++using SlimDX.DirectInput;
+ 
+ namespace FDK
+ {
+diff --git "a/FDK19/\343\202\263\343\203\274\343\203\211/02.\345\205\245\345\212\233/CInputKeyboard.cs" "b/FDK19/\343\202\263\343\203\274\343\203\211/02.\345\205\245\345\212\233/CInputKeyboard.cs"
+index 44d4960..516dae9 100644
+--- "a/FDK19/\343\202\263\343\203\274\343\203\211/02.\345\205\245\345\212\233/CInputKeyboard.cs"
++++ "b/FDK19/\343\202\263\343\203\274\343\203\211/02.\345\205\245\345\212\233/CInputKeyboard.cs"
+@@ -2,11 +2,10 @@
+ using System.Collections.Generic;
+ using System.Text;
+ using System.Diagnostics;
+-using SharpDX;
+-using SharpDX.DirectInput;
++using SlimDX;
++using SlimDX.DirectInput;
+ 
+ using SlimDXKey = SlimDXKeys.Key;
+-using SharpDXKey = SharpDX.DirectInput.Key;
+ 
+ namespace FDK
+ {
+@@ -64,6 +63,14 @@ namespace FDK
  		public List<STInputEvent> list入力イベント { get; private set; }
  		public string strDeviceName { get; set; }
  
@@ -269,7 +286,7 @@ index 44d4960..cfdf3cf 100644
  		public void tポーリング(bool bWindowがアクティブ中, bool bバッファ入力を使用する)
  		{
  			for (int i = 0; i < 256; i++)
-@@ -72,13 +80,47 @@ namespace FDK
+@@ -72,13 +79,47 @@ namespace FDK
  				this.bKeyPullUp[i] = false;
  			}
  
@@ -318,10 +335,152 @@ index 44d4960..cfdf3cf 100644
  				int posEnter = -1;
  				//string d = DateTime.Now.ToString( "yyyy/MM/dd HH:mm:ss.ffff" );
  
+@@ -91,7 +132,7 @@ namespace FDK
+ 					{
+ 						foreach (KeyboardUpdate data in bufferedData)
+ 						{
+-							// #xxxxx: 2017.5.7: from: DIK (SharpDX.DirectInput.Key) を SlimDX.DirectInput.Key に変換。
++							// #xxxxx: 2017.5.7: from: DIK (SlimDX.DirectInput.Key) を SlimDX.DirectInput.Key に変換。
+ 							var key = DeviceConstantConverter.DIKtoKey(data.Key);
+ 							if (SlimDXKey.Unknown == key)
+ 								continue;   // 未対応キーは無視。
+@@ -150,10 +191,10 @@ namespace FDK
+ 					KeyboardState currentState = this.devKeyboard.GetCurrentState();
+ 					//if ( Result.Last.IsSuccess && currentState != null )
+ 					{
+-						foreach (SharpDXKey dik in currentState.PressedKeys)
++						foreach (SlimDXKey dik in currentState.PressedKeys)
+ 						{
+-							// #xxxxx: 2017.5.7: from: DIK (SharpDX.DirectInput.Key) を SlimDX.DirectInput.Key に変換。
+-							var key = DeviceConstantConverter.DIKtoKey(dik);
++							// #xxxxx: 2017.5.7: from: DIK (SlimDX.DirectInput.Key) を SlimDX.DirectInput.Key に変換。
++							var key = DeviceConstantConverter.DIKtoKey((SlimDX.DirectInput.Key)(int)dik);
+ 							if (SlimDXKey.Unknown == key)
+ 								continue;   // 未対応キーは無視。
+ 
+@@ -182,14 +223,14 @@ namespace FDK
+ 							}
+ 						}
+ 						//foreach ( Key key in currentState.ReleasedKeys )
+-						foreach (SharpDXKey dik in currentState.AllKeys)
++						foreach (SlimDXKey dik in currentState.AllKeys)
+ 						{
+-							// #xxxxx: 2017.5.7: from: DIK (SharpDX.DirectInput.Key) を SlimDX.DirectInput.Key に変換。
+-							var key = DeviceConstantConverter.DIKtoKey(dik);
++							// #xxxxx: 2017.5.7: from: DIK (SlimDX.DirectInput.Key) を SlimDX.DirectInput.Key に変換。
++							var key = DeviceConstantConverter.DIKtoKey((SlimDX.DirectInput.Key)(int)dik);
+ 							if (SlimDXKey.Unknown == key)
+ 								continue;   // 未対応キーは無視。
+ 
+-							if (this.bKeyState[(int)key] == true && !currentState.IsPressed(dik)) // 前回は押されているのに今回は押されていない → 離された
++							if (this.bKeyState[(int)key] == true && !currentState.IsPressed((SlimDX.DirectInput.Key)(int)dik)) // 前回は押されているのに今回は押されていない → 離された
+ 							{
+ 								var ev = new STInputEvent()
+ 								{
+@@ -222,28 +263,28 @@ namespace FDK
+ 			}
+ 		}
+ 		/// <param name="nKey">
+-		///		調べる SlimDX.DirectInput.Key を int にキャストした値。（SharpDX.DirectInput.Key ではないので注意。）
++		///		調べる SlimDX.DirectInput.Key を int にキャストした値。（SlimDX.DirectInput.Key ではないので注意。）
+ 		/// </param>
+ 		public bool bキーが押された(int nKey)
+ 		{
+ 			return this.bKeyPushDown[nKey];
+ 		}
+ 		/// <param name="nKey">
+-		///		調べる SlimDX.DirectInput.Key を int にキャストした値。（SharpDX.DirectInput.Key ではないので注意。）
++		///		調べる SlimDX.DirectInput.Key を int にキャストした値。（SlimDX.DirectInput.Key ではないので注意。）
+ 		/// </param>
+ 		public bool bキーが押されている(int nKey)
+ 		{
+ 			return this.bKeyState[ nKey ];
+ 		}
+ 		/// <param name="nKey">
+-		///		調べる SlimDX.DirectInput.Key を int にキャストした値。（SharpDX.DirectInput.Key ではないので注意。）
++		///		調べる SlimDX.DirectInput.Key を int にキャストした値。（SlimDX.DirectInput.Key ではないので注意。）
+ 		/// </param>
+ 		public bool bキーが離された(int nKey)
+ 		{
+ 			return this.bKeyPullUp[nKey];
+ 		}
+ 		/// <param name="nKey">
+-		///		調べる SlimDX.DirectInput.Key を int にキャストした値。（SharpDX.DirectInput.Key ではないので注意。）
++		///		調べる SlimDX.DirectInput.Key を int にキャストした値。（SlimDX.DirectInput.Key ではないので注意。）
+ 		/// </param>
+ 		public bool bキーが離されている(int nKey)
+ 		{
+diff --git "a/FDK19/\343\202\263\343\203\274\343\203\211/02.\345\205\245\345\212\233/CInputMouse.cs" "b/FDK19/\343\202\263\343\203\274\343\203\211/02.\345\205\245\345\212\233/CInputMouse.cs"
+index 01d2dd9..433b7d8 100644
+--- "a/FDK19/\343\202\263\343\203\274\343\203\211/02.\345\205\245\345\212\233/CInputMouse.cs"
++++ "b/FDK19/\343\202\263\343\203\274\343\203\211/02.\345\205\245\345\212\233/CInputMouse.cs"
+@@ -2,8 +2,8 @@
+ using System.Collections.Generic;
+ using System.Text;
+ using System.Diagnostics;
+-using SharpDX;
+-using SharpDX.DirectInput;
++using SlimDX;
++using SlimDX.DirectInput;
+ 
+ namespace FDK
+ {
+diff --git "a/FDK19/\343\202\263\343\203\274\343\203\211/02.\345\205\245\345\212\233/CInput\347\256\241\347\220\206.cs" "b/FDK19/\343\202\263\343\203\274\343\203\211/02.\345\205\245\345\212\233/CInput\347\256\241\347\220\206.cs"
+index 63475af..c0cdd01 100644
+--- "a/FDK19/\343\202\263\343\203\274\343\203\211/02.\345\205\245\345\212\233/CInput\347\256\241\347\220\206.cs"
++++ "b/FDK19/\343\202\263\343\203\274\343\203\211/02.\345\205\245\345\212\233/CInput\347\256\241\347\220\206.cs"
+@@ -3,7 +3,7 @@ using System.Collections.Generic;
+ using System.Text;
+ using System.Diagnostics;
+ using System.Runtime.InteropServices;
+-using SharpDX.DirectInput;
++using SlimDX.DirectInput;
+ 
+ namespace FDK
+ {
+@@ -185,7 +185,7 @@ namespace FDK
+ 					{
+ 						device.tポーリング(bWindowがアクティブ中, bバッファ入力を使用する);
+ 					}
+-					catch (SharpDX.SharpDXException e)                                      // #24016 2011.1.6 yyagi: catch exception for unplugging USB joystick, and remove the device object from the polling items.
++					catch (SlimDX.SlimDXException e)                                      // #24016 2011.1.6 yyagi: catch exception for unplugging USB joystick, and remove the device object from the polling items.
+ 					{
+ 						if (e.ResultCode == ResultCode.OtherApplicationHasPriority)
+ 						{
+diff --git "a/FDK19/\343\202\263\343\203\274\343\203\211/02.\345\205\245\345\212\233/DeviceConstantConverter.cs" "b/FDK19/\343\202\263\343\203\274\343\203\211/02.\345\205\245\345\212\233/DeviceConstantConverter.cs"
+index 0228a86..7d6a8d5 100644
+--- "a/FDK19/\343\202\263\343\203\274\343\203\211/02.\345\205\245\345\212\233/DeviceConstantConverter.cs"
++++ "b/FDK19/\343\202\263\343\203\274\343\203\211/02.\345\205\245\345\212\233/DeviceConstantConverter.cs"
+@@ -6,7 +6,7 @@ using SlimDXKeys;
+ 
+ using WindowsKey = System.Windows.Forms.Keys;
+ using SlimDXKey = SlimDXKeys.Key;
+-using SharpDXKey = SharpDX.DirectInput.Key;
++using SharpDXKey = SlimDX.DirectInput.Key;
+ 
+ namespace FDK
+ {
 diff --git "a/FDK19/\343\202\263\343\203\274\343\203\211/03.\343\202\265\343\202\246\343\203\263\343\203\211/CSound.cs" "b/FDK19/\343\202\263\343\203\274\343\203\211/03.\343\202\265\343\202\246\343\203\263\343\203\211/CSound.cs"
-index c621b2a..46c7c91 100644
+index ef3bfe2..5c1de94 100644
 --- "a/FDK19/\343\202\263\343\203\274\343\203\211/03.\343\202\265\343\202\246\343\203\263\343\203\211/CSound.cs"
 +++ "b/FDK19/\343\202\263\343\203\274\343\203\211/03.\343\202\265\343\202\246\343\203\263\343\203\211/CSound.cs"
+@@ -1,4 +1,4 @@
+-using System;
++﻿using System;
+ using System.Collections.ObjectModel;
+ using System.Diagnostics;
+ using System.Runtime.InteropServices;
+@@ -6,8 +6,8 @@ using System.IO;
+ using System.Linq;
+ using System.Threading;
+ using FDK.ExtensionMethods;
+-using SharpDX.DirectSound;
+-using SharpDX.Multimedia;
++using SlimDX.DirectSound;
++using SlimDX.Multimedia;
+ using Un4seen.Bass;
+ using Un4seen.BassAsio;
+ using Un4seen.BassWasapi;
 @@ -66,7 +66,7 @@ namespace FDK
  			//        bool b = BassWasapi.BASS_WASAPI_SetVolume( BASSWASAPIVolume.BASS_WASAPI_CURVE_LINEAR, value / 100.0f );
  			//        if ( !b )
@@ -340,7 +499,7 @@ index c621b2a..46c7c91 100644
  			//            Trace.TraceInformation( "Master Volume Set Error: " + be.ToString() );
  			//        }
  			//    }
-@@ -215,6 +215,14 @@ namespace FDK
+@@ -215,6 +215,15 @@ namespace FDK
  
  		public void t初期化( ESoundDeviceType soundDeviceType, int _nSoundDelayExclusiveWASAPI, int _nSoundDelayASIO, int _nASIODevice, IntPtr handle )
  		{
@@ -349,13 +508,30 @@ index c621b2a..46c7c91 100644
 +			{
 +				SoundDevice = new CSoundDeviceWebAudio();
 +				SoundDeviceType = ESoundDeviceType.DirectSound;
++				rc演奏用タイマ = new CSoundTimer(SoundDevice);
 +				return;
 +			}
 +#endif
  			//if ( !bInitialized )
  			{
  				WindowHandle = handle;
-@@ -460,6 +468,10 @@ namespace FDK
+@@ -229,6 +238,15 @@ namespace FDK
+ 
+ 		public void t初期化( ESoundDeviceType soundDeviceType, int _nSoundDelayExclusiveWASAPI, int _nSoundDelayASIO, int _nASIODevice, bool _bUseOSTimer )
+ 		{
++#if BROWSER
++			if (WebAudioHooks.Enabled)
++			{
++				SoundDevice = new CSoundDeviceWebAudio();
++				SoundDeviceType = ESoundDeviceType.DirectSound;
++				rc演奏用タイマ = new CSoundTimer(SoundDevice);
++				return;
++			}
++#endif
+ 			//SoundDevice = null;						// 後で再初期化することがあるので、null初期化はコンストラクタに回す
+ 			rc演奏用タイマ = null;						// Global.Bass 依存（つまりユーザ依存）
+ 			nMixing = 0;
+@@ -452,6 +470,10 @@ namespace FDK
  
  		#region [ DTXMania用拡張 ]
  
@@ -366,7 +542,25 @@ index c621b2a..46c7c91 100644
  		public int n総演奏時間ms
  		{
  			get;
-@@ -1145,12 +1157,18 @@ namespace FDK
+@@ -1046,7 +1068,7 @@ namespace FDK
+ 						if (wfx.Encoding == WaveFormatEncoding.Extensible)
+ 						{
+ 							br.ReadUInt16();    // 拡張領域サイズbyte
+-							var wfxEx = (SharpDX.Multimedia.WaveFormatExtensible)wfx;
++							var wfxEx = (SlimDX.Multimedia.WaveFormatExtensible)wfx;
+ 							int ValidBitsPerSample = br.ReadInt16();
+ 							wfxEx.ChannelMask = (Speakers) br.ReadInt32();
+ 							wfxEx.GuidSubFormat = new Guid(br.ReadBytes(16)); // GUID は 16byte (128bit)
+@@ -1105,7 +1127,7 @@ namespace FDK
+ 
+ 			this.Buffer = new SecondarySoundBuffer( DirectSound, new SoundBufferDescription()
+ 			{
+-				Format = (wfx.Encoding == WaveFormatEncoding.Pcm) ? wfx : (SharpDX.Multimedia.WaveFormatExtensible)wfx,
++				Format = (wfx.Encoding == WaveFormatEncoding.Pcm) ? wfx : (SlimDX.Multimedia.WaveFormatExtensible)wfx,
+ 				Flags = flags,
+ 				BufferBytes = nPCMサイズbyte,
+ 			});
+@@ -1136,12 +1158,18 @@ namespace FDK
  		}
  		public void t再生を開始する()
  		{
@@ -385,7 +579,7 @@ index c621b2a..46c7c91 100644
  			if ( bBASSサウンドである )
  			{
  				if ( bループする )
-@@ -1167,11 +1185,17 @@ namespace FDK
+@@ -1158,11 +1186,17 @@ namespace FDK
  		}
  		public void t再生を停止する()
  		{
@@ -403,7 +597,7 @@ index c621b2a..46c7c91 100644
  			tサウンドを停止する(true);
  			this.n一時停止回数++;
  		}
-@@ -1202,6 +1226,9 @@ namespace FDK
+@@ -1193,6 +1227,9 @@ namespace FDK
  		{
  			get
  			{
@@ -413,7 +607,7 @@ index c621b2a..46c7c91 100644
  				if ( this.eデバイス種別 == ESoundDeviceType.DirectSound )
  				{
  					return ((this.Buffer.Status & (int)BufferStatus.Playing) != (int)BufferStatus.None);
-@@ -1234,6 +1261,9 @@ namespace FDK
+@@ -1225,6 +1262,9 @@ namespace FDK
  
  		public void t解放する( bool _bインスタンス削除 )
  		{
@@ -423,7 +617,7 @@ index c621b2a..46c7c91 100644
  			if ( this.bBASSサウンドである )		// stream数の削減用
  			{
  				tBASSサウンドをミキサーから削除する();
-@@ -1360,7 +1390,7 @@ Debug.WriteLine("更に再生に失敗: " + Path.GetFileName(this.strファイ
+@@ -1351,7 +1391,7 @@ Debug.WriteLine("更に再生に失敗: " + Path.GetFileName(this.strファイ
  				{
  					if ( !b )
  					{
@@ -432,7 +626,7 @@ index c621b2a..46c7c91 100644
  						Trace.TraceInformation( Path.GetFileName( this.strファイル名 ) + ": Seek error: " + be.ToString() + ": " + n位置ms + "MS" );
  					}
  				}
-@@ -1394,6 +1424,9 @@ Debug.WriteLine("更に再生に失敗: " + Path.GetFileName(this.strファイ
+@@ -1385,6 +1425,9 @@ Debug.WriteLine("更に再生に失敗: " + Path.GetFileName(this.strファイ
  		/// <param name="db位置ms"></param>
  		public void t再生位置を取得する( out long n位置byte, out double db位置ms )
  		{
@@ -442,6 +636,19 @@ index c621b2a..46c7c91 100644
  			if ( this.bBASSサウンドである )
  			{
  				n位置byte = BassMix.BASS_Mixer_ChannelGetPosition( this.hBassStream );
+diff --git "a/FDK19/\343\202\263\343\203\274\343\203\211/03.\343\202\265\343\202\246\343\203\263\343\203\211/CSoundDeviceDirectSound.cs" "b/FDK19/\343\202\263\343\203\274\343\203\211/03.\343\202\265\343\202\246\343\203\263\343\203\211/CSoundDeviceDirectSound.cs"
+index 13a2796..cff5d38 100644
+--- "a/FDK19/\343\202\263\343\203\274\343\203\211/03.\343\202\265\343\202\246\343\203\263\343\203\211/CSoundDeviceDirectSound.cs"
++++ "b/FDK19/\343\202\263\343\203\274\343\203\211/03.\343\202\265\343\202\246\343\203\263\343\203\211/CSoundDeviceDirectSound.cs"
+@@ -5,7 +5,7 @@ using System.Diagnostics;
+ using System.IO;
+ using System.Threading;
+ using SlimDX;
+-using SharpDX.DirectSound;
++using SlimDX.DirectSound;
+ 
+ namespace FDK
+ {
 diff --git "a/FDK19/\343\202\263\343\203\274\343\203\211/03.\343\202\265\343\202\246\343\203\263\343\203\211/CSoundTimer.cs" "b/FDK19/\343\202\263\343\203\274\343\203\211/03.\343\202\265\343\202\246\343\203\263\343\203\211/CSoundTimer.cs"
 index 8606075..84a468b 100644
 --- "a/FDK19/\343\202\263\343\203\274\343\203\211/03.\343\202\265\343\202\246\343\203\263\343\203\211/CSoundTimer.cs"
@@ -474,7 +681,7 @@ index 8606075..84a468b 100644
  		private const int INPUT_MOUSE = 0;                  // マウスイベント
  		private const int INPUT_KEYBOARD = 1;               // キーボードイベント
 diff --git "a/FDK19/\343\202\263\343\203\274\343\203\211/04.\343\202\260\343\203\251\343\203\225\343\202\243\343\203\203\343\202\257/CAero.cs" "b/FDK19/\343\202\263\343\203\274\343\203\211/04.\343\202\260\343\203\251\343\203\225\343\202\243\343\203\203\343\202\257/CAero.cs"
-index f811e09..12af584 100644
+index 98765b2..bd3950a 100644
 --- "a/FDK19/\343\202\263\343\203\274\343\203\211/04.\343\202\260\343\203\251\343\203\225\343\202\243\343\203\203\343\202\257/CAero.cs"
 +++ "b/FDK19/\343\202\263\343\203\274\343\203\211/04.\343\202\260\343\203\251\343\203\225\343\202\243\343\203\203\343\202\257/CAero.cs"
 @@ -1,4 +1,4 @@
@@ -483,7 +690,7 @@ index f811e09..12af584 100644
  using System.Collections.Generic;
  using System.Text;
  using System.Runtime.InteropServices;
-@@ -15,6 +15,12 @@ namespace FDK
+@@ -16,6 +16,12 @@ namespace FDK
  		const uint DWM_EC_DISABLECOMPOSITION = 0;
  		const uint DWM_EC_ENABLECOMPOSITION = 1;
  
@@ -496,7 +703,7 @@ index f811e09..12af584 100644
  		[DllImport( "dwmapi.dll", EntryPoint = "DwmEnableComposition" )]
  		extern static uint DwmEnableComposition( uint compositionAction );
  		[DllImport( "dwmapi.dll", EntryPoint = "DwmEnableComposition" )]
-@@ -25,6 +31,7 @@ namespace FDK
+@@ -26,6 +32,7 @@ namespace FDK
  //		extern static int DwmEnableMMCSS( bool fEnableMMCSS );
  		[DllImport( "dwmapi.dll", EntryPoint = "DwmFlush" )]
  		extern static int DwmEnableMMCSS( bool fEnableMMCSS );
@@ -505,7 +712,7 @@ index f811e09..12af584 100644
  		public static int IsCompositionEnabled(out bool enabled)
  		{
 diff --git "a/FDK19/\343\202\263\343\203\274\343\203\211/04.\343\202\260\343\203\251\343\203\225\343\202\243\343\203\203\343\202\257/CAvi.cs" "b/FDK19/\343\202\263\343\203\274\343\203\211/04.\343\202\260\343\203\251\343\203\225\343\202\243\343\203\203\343\202\257/CAvi.cs"
-index 8a12132..992c963 100644
+index 9e8244f..ab82084 100644
 --- "a/FDK19/\343\202\263\343\203\274\343\203\211/04.\343\202\260\343\203\251\343\203\225\343\202\243\343\203\203\343\202\257/CAvi.cs"
 +++ "b/FDK19/\343\202\263\343\203\274\343\203\211/04.\343\202\260\343\203\251\343\203\225\343\202\243\343\203\203\343\202\257/CAvi.cs"
 @@ -1,4 +1,4 @@
@@ -573,33 +780,47 @@ index 05d6732..07dc732 100644
 +#endif
  	}
  }
-diff --git a/TJAPlayer3/Common/CHitSounds.cs b/TJAPlayer3/Common/CHitSounds.cs
-index fa57216..742547b 100644
---- a/TJAPlayer3/Common/CHitSounds.cs
-+++ b/TJAPlayer3/Common/CHitSounds.cs
-@@ -1,4 +1,4 @@
--﻿using System;
-+using System;
- using System.Collections.Generic;
- using System.Linq;
- using System.Text;
-@@ -57,6 +57,14 @@ namespace TJAPlayer3
+diff --git "a/FDK19/\343\202\263\343\203\274\343\203\211/04.\343\202\260\343\203\251\343\203\225\343\202\243\343\203\203\343\202\257/CTextureAutofold.cs" "b/FDK19/\343\202\263\343\203\274\343\203\211/04.\343\202\260\343\203\251\343\203\225\343\202\243\343\203\203\343\202\257/CTextureAutofold.cs"
+index 34566f8..0fbde03 100644
+--- "a/FDK19/\343\202\263\343\203\274\343\203\211/04.\343\202\260\343\203\251\343\203\225\343\202\243\343\203\203\343\202\257/CTextureAutofold.cs"
++++ "b/FDK19/\343\202\263\343\203\274\343\203\211/04.\343\202\260\343\203\251\343\203\225\343\202\243\343\203\203\343\202\257/CTextureAutofold.cs"
+@@ -137,7 +137,7 @@ namespace FDK
+ 			};
+ 			if ( b黒を透過する )
+ 			{
+-				bmpNew.MakeTransparent( Color.Black );
++				bmpNew.MakeTransparent( System.Drawing.Color.Black );
+ 			}
+ 			g.Dispose();
+ 			g = null;
+diff --git "a/FDK19/\343\202\263\343\203\274\343\203\211/05.DirectShow/CDStoWAVFileImage.cs" "b/FDK19/\343\202\263\343\203\274\343\203\211/05.DirectShow/CDStoWAVFileImage.cs"
+index 9a1bbba..7980269 100644
+--- "a/FDK19/\343\202\263\343\203\274\343\203\211/05.DirectShow/CDStoWAVFileImage.cs"
++++ "b/FDK19/\343\202\263\343\203\274\343\203\211/05.DirectShow/CDStoWAVFileImage.cs"
+@@ -5,7 +5,7 @@ using System.IO;
+ using System.Runtime.InteropServices;
+ using System.Diagnostics;
+ using DirectShowLib;
+-using SharpDX.Multimedia;
++using SlimDX.Multimedia;
  
-         private void tLoadFile(string path)
-         {
-+#if BROWSER
-+            if (!System.IO.File.Exists(path))
-+            {
-+                data = new HitSoundsData[] { new HitSoundsData { name = "Default", path = "Taiko/", format = "OGG" } };
-+                names = new string[] { "Default" };
-+                return;
-+            }
-+#endif
-             data = ConfigManager.GetConfig<List<HitSoundsData>>(path).ToArray();
+ namespace FDK
+ {
+diff --git "a/FDK19/\343\202\263\343\203\274\343\203\211/05.DirectShow/CDirectShow.cs" "b/FDK19/\343\202\263\343\203\274\343\203\211/05.DirectShow/CDirectShow.cs"
+index b7ca2f2..df35282 100644
+--- "a/FDK19/\343\202\263\343\203\274\343\203\211/05.DirectShow/CDirectShow.cs"
++++ "b/FDK19/\343\202\263\343\203\274\343\203\211/05.DirectShow/CDirectShow.cs"
+@@ -8,7 +8,7 @@ using System.Drawing.Imaging;
+ using System.Threading;
+ using SlimDX;
+ using SlimDX.Direct3D9;
+-using SharpDX.Multimedia;
++using SlimDX.Multimedia;
+ using DirectShowLib;
  
-             names = new string[data.Length];
+ namespace FDK
 diff --git a/TJAPlayer3/Common/CSkin.cs b/TJAPlayer3/Common/CSkin.cs
-index c30f182..3294c1c 100644
+index 341c835..ea1a011 100644
 --- a/TJAPlayer3/Common/CSkin.cs
 +++ b/TJAPlayer3/Common/CSkin.cs
 @@ -1,4 +1,4 @@
@@ -608,7 +829,7 @@ index c30f182..3294c1c 100644
  using System.Collections.Generic;
  using System.Text;
  using System.IO;
-@@ -923,6 +923,10 @@ namespace TJAPlayer3
+@@ -861,6 +861,10 @@ namespace TJAPlayer3
  
          public static string Path(string strファイルの相対パス)
          {
@@ -619,7 +840,7 @@ index c30f182..3294c1c 100644
              if (strBoxDefSkinSubfolderFullName == "" || !bUseBoxDefSkin)
              {
                  return System.IO.Path.Combine(strSystemSkinSubfolderFullName, strファイルの相対パス);
-@@ -985,7 +989,11 @@ namespace TJAPlayer3
+@@ -923,7 +927,11 @@ namespace TJAPlayer3
          public bool bIsValid(string skinPathFullName)
          {
              string filePathTitle;
@@ -632,9 +853,15 @@ index c30f182..3294c1c 100644
          }
  
 diff --git a/TJAPlayer3/Common/Discord.cs b/TJAPlayer3/Common/Discord.cs
-index 4d00cc5..48be6d6 100644
+index d806ba8..b5b27d1 100644
 --- a/TJAPlayer3/Common/Discord.cs
 +++ b/TJAPlayer3/Common/Discord.cs
+@@ -1,4 +1,4 @@
+-﻿using System;
++using System;
+ using System.Collections.Generic;
+ using System.Diagnostics;
+ using System.Runtime.InteropServices;
 @@ -44,6 +44,13 @@ namespace TJAPlayer3
              public bool instance;
          }
@@ -649,16 +876,16 @@ index 4d00cc5..48be6d6 100644
          [DllImport("discord-rpc", EntryPoint = "Discord_Initialize", CallingConvention = CallingConvention.Cdecl)]
          public static extern void Initialize(string applicationId, ref EventHandlers handlers, bool autoRegister, string optionalSteamId);
  
-@@ -65,6 +72,7 @@ namespace TJAPlayer3
+@@ -61,6 +68,7 @@ namespace TJAPlayer3
+ 
          [DllImport("discord-rpc", EntryPoint = "Discord_UpdateHandlers", CallingConvention = CallingConvention.Cdecl)]
          public static extern void UpdateHandlers(ref EventHandlers handlers);
-         */
 +#endif
      }
  
      public static class Discord
 diff --git a/TJAPlayer3/Common/TJAPlayer3.cs b/TJAPlayer3/Common/TJAPlayer3.cs
-index e16b83b..ba6ed5a 100644
+index 7e7de4b..7642916 100644
 --- a/TJAPlayer3/Common/TJAPlayer3.cs
 +++ b/TJAPlayer3/Common/TJAPlayer3.cs
 @@ -1,4 +1,4 @@
@@ -667,7 +894,7 @@ index e16b83b..ba6ed5a 100644
  using System.Collections.Generic;
  using System.Globalization;
  using System.Text;
-@@ -2106,7 +2106,9 @@ for (int i = 0; i < 3; i++) {
+@@ -1955,7 +1955,9 @@ for (int i = 0; i < 3; i++) {
  			#region [ strEXEのあるフォルダを決定する ]
  			//-----------------
  // BEGIN #23629 2010.11.13 from: デバッグ時は Application.ExecutablePath が ($SolutionDir)/bin/x86/Debug/ などになり System/ の読み込みに失敗するので、カレントディレクトリを採用する。（プロジェクトのプロパティ→デバッグ→作業ディレクトリが有効になる）
@@ -679,27 +906,23 @@ index e16b83b..ba6ed5a 100644
  #else
  			strEXEのあるフォルダ = Path.GetDirectoryName( Application.ExecutablePath ) + @"\"; // #23629 2010.11.9 yyagi: set correct pathname where DTXManiaGR.exe is.
 diff --git a/TJAPlayer3/Songs/CDTX.cs b/TJAPlayer3/Songs/CDTX.cs
-index 739a4d6..c66fdd9 100644
+index 2762204..0ae61af 100644
 --- a/TJAPlayer3/Songs/CDTX.cs
 +++ b/TJAPlayer3/Songs/CDTX.cs
-@@ -2008,10 +2008,10 @@ namespace TJAPlayer3
+@@ -1942,7 +1942,7 @@ namespace TJAPlayer3
              this.bヘッダのみ = bヘッダのみ;
              this.strファイル名の絶対パス = Path.GetFullPath(strファイル名);
              this.strファイル名 = Path.GetFileName(this.strファイル名の絶対パス);
 -            this.strフォルダ名 = Path.GetDirectoryName(this.strファイル名の絶対パス) + @"\";
 +            this.strフォルダ名 = Path.GetDirectoryName(this.strファイル名の絶対パス) + Path.DirectorySeparatorChar;
- 
-             // Unique ID parsing/generation
--            this.uniqueID = new CSongUniqueID(this.strフォルダ名 + @"\uniqueID.json");
-+            this.uniqueID = new CSongUniqueID(Path.Combine(this.strフォルダ名, "uniqueID.json"));
- 
              //if ( this.e種別 != E種別.SMF )
              {
+                 try
 diff --git "a/TJAPlayer3/Songs/CSong\347\256\241\347\220\206.cs" "b/TJAPlayer3/Songs/CSong\347\256\241\347\220\206.cs"
-index dc48b1f..f0c8e71 100644
+index 67ecf6d..a752a6c 100644
 --- "a/TJAPlayer3/Songs/CSong\347\256\241\347\220\206.cs"
 +++ "b/TJAPlayer3/Songs/CSong\347\256\241\347\220\206.cs"
-@@ -162,8 +162,8 @@ namespace TJAPlayer3
+@@ -101,8 +101,8 @@ namespace TJAPlayer3
  		}
  		private void t曲を検索してリストを作成する( string str基点フォルダ, bool b子BOXへ再帰する, List<C曲リストノード> listノードリスト, C曲リストノード node親 )
  		{
@@ -710,7 +933,7 @@ index dc48b1f..f0c8e71 100644
  
  			DirectoryInfo info = new DirectoryInfo( str基点フォルダ );
  
-@@ -532,16 +532,16 @@ namespace TJAPlayer3
+@@ -490,16 +490,16 @@ namespace TJAPlayer3
  		
  					c曲リストノード.list子リスト = new List<C曲リストノード>();
  					c曲リストノード.arスコア[ 0 ] = new Cスコア();
@@ -730,7 +953,7 @@ index dc48b1f..f0c8e71 100644
  						if( ( boxdef.Title != null ) && ( boxdef.Title.Length > 0 ) )
  						{
  							c曲リストノード.strタイトル = boxdef.Title;
-@@ -632,7 +632,7 @@ namespace TJAPlayer3
+@@ -587,7 +587,7 @@ namespace TJAPlayer3
  					}
  					if( b子BOXへ再帰する )
  					{
@@ -739,7 +962,7 @@ index dc48b1f..f0c8e71 100644
  					}
  				}
  				//-----------------------------
-@@ -640,9 +640,9 @@ namespace TJAPlayer3
+@@ -595,9 +595,9 @@ namespace TJAPlayer3
  
  				#region [ b.box.def を含むフォルダの場合  ]
  				//-----------------------------
@@ -751,7 +974,7 @@ index dc48b1f..f0c8e71 100644
  					C曲リストノード c曲リストノード = new C曲リストノード();
  					c曲リストノード.eノード種別 = C曲リストノード.Eノード種別.BOX;
  					c曲リストノード.bDTXFilesで始まるフォルダ名のBOXである = false;
-@@ -750,7 +750,7 @@ namespace TJAPlayer3
+@@ -703,7 +703,7 @@ namespace TJAPlayer3
  
                      c曲リストノード.nスコア数 = 1;
  					c曲リストノード.arスコア[ 0 ] = new Cスコア();
@@ -760,7 +983,7 @@ index dc48b1f..f0c8e71 100644
  					c曲リストノード.arスコア[ 0 ].譜面情報.タイトル = boxdef.Title;
  					c曲リストノード.arスコア[ 0 ].譜面情報.ジャンル = boxdef.Genre;
  					c曲リストノード.r親ノード = node親;
-@@ -763,7 +763,7 @@ namespace TJAPlayer3
+@@ -716,7 +716,7 @@ namespace TJAPlayer3
  					listノードリスト.Add( c曲リストノード );
  					if( TJAPlayer3.ConfigIni.bLog曲検索ログ出力 )
  					{
@@ -769,7 +992,7 @@ index dc48b1f..f0c8e71 100644
  						Trace.Indent();
  						try
  						{
-@@ -819,7 +819,7 @@ namespace TJAPlayer3
+@@ -772,7 +772,7 @@ namespace TJAPlayer3
  					}
  					if( b子BOXへ再帰する )
  					{
@@ -778,7 +1001,7 @@ index dc48b1f..f0c8e71 100644
  					}
  				}
  				//-----------------------------
-@@ -829,7 +829,7 @@ namespace TJAPlayer3
+@@ -782,7 +782,7 @@ namespace TJAPlayer3
  				//-----------------------------
  				else
  				{
@@ -787,64 +1010,18 @@ index dc48b1f..f0c8e71 100644
  				}
  				//-----------------------------
  				#endregion
-diff --git "a/TJAPlayer3/Stages/01.StartUp/CStage\350\265\267\345\213\225.cs" "b/TJAPlayer3/Stages/01.StartUp/CStage\350\265\267\345\213\225.cs"
-index c7ff588..2c09748 100644
---- "a/TJAPlayer3/Stages/01.StartUp/CStage\350\265\267\345\213\225.cs"
-+++ "b/TJAPlayer3/Stages/01.StartUp/CStage\350\265\267\345\213\225.cs"
-@@ -1,4 +1,4 @@
--﻿using System;
-+using System;
- using System.Collections.Generic;
- using System.Text;
- using System.Diagnostics;
 diff --git a/TJAPlayer3/Stages/01.StartUp/TextureLoader.cs b/TJAPlayer3/Stages/01.StartUp/TextureLoader.cs
-index 02e0f99..cb3f0fa 100644
+index 9420614..18d6dee 100644
 --- a/TJAPlayer3/Stages/01.StartUp/TextureLoader.cs
 +++ b/TJAPlayer3/Stages/01.StartUp/TextureLoader.cs
 @@ -1,4 +1,4 @@
--﻿using FDK;
-+using FDK;
+-using FDK;
++﻿using FDK;
  using System;
  using System.Collections.Generic;
  using System.Diagnostics;
-@@ -81,7 +81,11 @@ namespace TJAPlayer3
- 
-         internal CTexture TxCGlobal(string FileName)
-         {
-+#if BROWSER
-+            var tex = TJAPlayer3.tテクスチャの生成((TJAPlayer3.strEXEのあるフォルダ + GLOBAL + FileName).Replace('\\', Path.DirectorySeparatorChar));
-+#else
-             var tex = TJAPlayer3.tテクスチャの生成(TJAPlayer3.strEXEのあるフォルダ + GLOBAL + FileName);
-+#endif
-             listTexture.Add(tex);
-             return tex;
-         }
-@@ -700,7 +704,11 @@ namespace TJAPlayer3
- 
-             #region PuchiChara
- 
-+#if BROWSER
-+            var puchicharaDirs = System.IO.Directory.GetDirectories((TJAPlayer3.strEXEのあるフォルダ + GLOBAL + PUCHICHARA).Replace('\\', Path.DirectorySeparatorChar));
-+#else
-             var puchicharaDirs = System.IO.Directory.GetDirectories(TJAPlayer3.strEXEのあるフォルダ + GLOBAL + PUCHICHARA);
-+#endif
-             TJAPlayer3.Skin.Puchichara_Ptn = puchicharaDirs.Length;
- 
-             Puchichara = new CPuchichara[TJAPlayer3.Skin.Puchichara_Ptn];
-@@ -954,7 +962,11 @@ namespace TJAPlayer3
- 
-             #region [Character count initialisations]
- 
-+#if BROWSER
-+            var charaDirs = System.IO.Directory.GetDirectories((TJAPlayer3.strEXEのあるフォルダ + GLOBAL + CHARACTERS).Replace('\\', Path.DirectorySeparatorChar));
-+#else
-             var charaDirs = System.IO.Directory.GetDirectories(TJAPlayer3.strEXEのあるフォルダ + GLOBAL + CHARACTERS);
-+#endif
-             TJAPlayer3.Skin.Characters_Ptn = charaDirs.Length;
- 
-             Characters_Heya_Preview = new CTexture[TJAPlayer3.Skin.Characters_Ptn];
 diff --git a/TJAPlayer3/Stages/02.Title/CEnumSongs.cs b/TJAPlayer3/Stages/02.Title/CEnumSongs.cs
-index e665abc..585ef3e 100644
+index 7e0a3ce..52fc10a 100644
 --- a/TJAPlayer3/Stages/02.Title/CEnumSongs.cs
 +++ b/TJAPlayer3/Stages/02.Title/CEnumSongs.cs
 @@ -1,4 +1,4 @@
@@ -853,7 +1030,7 @@ index e665abc..585ef3e 100644
  using System.Collections.Generic;
  using System.Text;
  using System.Diagnostics;
-@@ -111,10 +111,15 @@ namespace TJAPlayer3
+@@ -115,10 +115,15 @@ namespace TJAPlayer3
  		/// </summary>
  		public void StartEnumFromCache()
  		{
@@ -869,7 +1046,7 @@ index e665abc..585ef3e 100644
  		}
  
  		/// <summary>
-@@ -140,11 +145,16 @@ namespace TJAPlayer3
+@@ -144,11 +149,16 @@ namespace TJAPlayer3
  				{
  					this.Songs管理 = new CSongs管理();
  				}
@@ -886,7 +1063,7 @@ index e665abc..585ef3e 100644
  			}
  		}
  
-@@ -517,8 +527,12 @@ namespace TJAPlayer3
+@@ -520,8 +530,12 @@ namespace TJAPlayer3
  			try
  			{
  				output = File.Create( strPathSongList );
@@ -899,7 +1076,7 @@ index e665abc..585ef3e 100644
  			}
  			catch ( Exception e )
  			{
-@@ -566,8 +580,12 @@ namespace TJAPlayer3
+@@ -569,8 +583,12 @@ namespace TJAPlayer3
  				{
  					try
  					{
@@ -913,16 +1090,10 @@ index e665abc..585ef3e 100644
  					catch ( Exception e )
  					{
 diff --git "a/TJAPlayer3/Stages/05.SongSelect/CActSelect\346\233\262\343\203\252\343\202\271\343\203\210.cs" "b/TJAPlayer3/Stages/05.SongSelect/CActSelect\346\233\262\343\203\252\343\202\271\343\203\210.cs"
-index a80e838..a505c8d 100644
+index 4c45de5..2c3dc5f 100644
 --- "a/TJAPlayer3/Stages/05.SongSelect/CActSelect\346\233\262\343\203\252\343\202\271\343\203\210.cs"
 +++ "b/TJAPlayer3/Stages/05.SongSelect/CActSelect\346\233\262\343\203\252\343\202\271\343\203\210.cs"
-@@ -1,4 +1,4 @@
--﻿using System;
-+using System;
- using System.Collections.Generic;
- using System.Text;
- using System.Globalization;
-@@ -2544,16 +2544,16 @@ namespace TJAPlayer3
+@@ -2292,13 +2292,13 @@ namespace TJAPlayer3
  			if (TJAPlayer3.stage選曲.act難易度選択画面.bIsDifficltSelect && ctDifficultyIn.n現在の値 >= 1000)
  				opct = Math.Max((int)255.0f - (ctDifficultyIn.n現在の値 - 1000), 0);
  
@@ -935,33 +1106,18 @@ index a80e838..a505c8d 100644
 -			TJAPlayer3.Tx.SongSelect_Bar_Genre_Back.Opacity = opct;
 -			TJAPlayer3.Tx.SongSelect_Bar_Genre_Random.Opacity = opct;
 -			TJAPlayer3.Tx.SongSelect_Bar_Genre_Overlay.Opacity = opct;
--			TJAPlayer3.Tx.SongSelect_Favorite.Opacity = opct; 
--			TJAPlayer3.Tx.TowerResult_ScoreRankEffect.Opacity = opct;
--			TJAPlayer3.Tx.DanResult_Rank.Opacity = opct;
 +				if (TJAPlayer3.Tx.SongSelect_Bar_Genre[i] != null) TJAPlayer3.Tx.SongSelect_Bar_Genre[i].Opacity = opct;
 +			if (TJAPlayer3.Tx.SongSelect_Bar_Genre_Back != null) TJAPlayer3.Tx.SongSelect_Bar_Genre_Back.Opacity = opct;
 +			if (TJAPlayer3.Tx.SongSelect_Bar_Genre_Random != null) TJAPlayer3.Tx.SongSelect_Bar_Genre_Random.Opacity = opct;
 +			if (TJAPlayer3.Tx.SongSelect_Bar_Genre_Overlay != null) TJAPlayer3.Tx.SongSelect_Bar_Genre_Overlay.Opacity = opct;
-+			if (TJAPlayer3.Tx.SongSelect_Favorite != null) TJAPlayer3.Tx.SongSelect_Favorite.Opacity = opct;
-+			if (TJAPlayer3.Tx.TowerResult_ScoreRankEffect != null) TJAPlayer3.Tx.TowerResult_ScoreRankEffect.Opacity = opct;
-+			if (TJAPlayer3.Tx.DanResult_Rank != null) TJAPlayer3.Tx.DanResult_Rank.Opacity = opct;
  
  			if (eバー種別 == Eバー種別.Random)
              {
-@@ -2679,7 +2679,7 @@ namespace TJAPlayer3
- 
- 			if (TJAPlayer3.Tx.Dani_Difficulty_Cymbol != null)
-             {
--				TJAPlayer3.Tx.Dani_Difficulty_Cymbol.Opacity = TJAPlayer3.Tx.SongSelect_Favorite.Opacity;
-+				TJAPlayer3.Tx.Dani_Difficulty_Cymbol.Opacity = TJAPlayer3.Tx.SongSelect_Favorite?.Opacity ?? 255;
- 				TJAPlayer3.Tx.Dani_Difficulty_Cymbol.vc拡大縮小倍率.X = 0.5f;
- 				TJAPlayer3.Tx.Dani_Difficulty_Cymbol.vc拡大縮小倍率.Y = 0.5f;
- 
 diff --git "a/TJAPlayer3/Stages/07.Game/CAct\346\274\224\345\245\217\343\203\221\343\203\215\343\203\253\346\226\207\345\255\227\345\210\227.cs" "b/TJAPlayer3/Stages/07.Game/CAct\346\274\224\345\245\217\343\203\221\343\203\215\343\203\253\346\226\207\345\255\227\345\210\227.cs"
-index 10883b8..0936bc0 100644
+index 851e43c..32bfdec 100644
 --- "a/TJAPlayer3/Stages/07.Game/CAct\346\274\224\345\245\217\343\203\221\343\203\215\343\203\253\346\226\207\345\255\227\345\210\227.cs"
 +++ "b/TJAPlayer3/Stages/07.Game/CAct\346\274\224\345\245\217\343\203\221\343\203\215\343\203\253\346\226\207\345\255\227\345\210\227.cs"
-@@ -72,7 +72,9 @@ namespace TJAPlayer3
+@@ -60,7 +60,9 @@ namespace TJAPlayer3
  				{
  					try
  					{
@@ -972,121 +1128,436 @@ index 10883b8..0936bc0 100644
  					    {
  					        this.txMusicName = TJAPlayer3.tテクスチャの生成( bmpSongTitle, false );
  					    }
-@@ -136,15 +138,15 @@ namespace TJAPlayer3
+@@ -124,11 +126,11 @@ namespace TJAPlayer3
                      && tTagDict != null 
                      && tTagDict.ContainsKey(genreName))
                  {
 -                    this.txGENRE.color4 = tTagDict[genreName];
 +                    if (this.txGENRE != null) this.txGENRE.color4 = tTagDict[genreName];
                  }
-                 else if (genreName == CLangManager.LangInstance.GetString(101))
-                 {
--                    this.txGENRE.color4 = tTagDict["段位道場"];
-+                    if (this.txGENRE != null) this.txGENRE.color4 = tTagDict["段位道場"];
-                 }
                  else
                  {
--                    this.txGENRE.color4 = C変換.ColorToColor4(stageColor);
-+                    if (this.txGENRE != null) this.txGENRE.color4 = C変換.ColorToColor4(stageColor);
+-                    this.txGENRE.color4 = stageColor;
++                    if (this.txGENRE != null) this.txGENRE.color4 = stageColor;
                  }
  
                  if (!string.IsNullOrEmpty(TJAPlayer3.ConfigIni.FontName))
-diff --git a/TJAPlayer3/Stages/07.Game/Taiko/ScriptBG.cs b/TJAPlayer3/Stages/07.Game/Taiko/ScriptBG.cs
-index e649250..fe27e52 100644
---- a/TJAPlayer3/Stages/07.Game/Taiko/ScriptBG.cs
-+++ b/TJAPlayer3/Stages/07.Game/Taiko/ScriptBG.cs
-@@ -65,6 +65,9 @@ namespace TJAPlayer3
-         public Dictionary<string, CTexture> Textures;
+diff --git a/TJAPlayer3/Stages/11.Heya/CStageHeya.cs b/TJAPlayer3/Stages/11.Heya/CStageHeya.cs
+index 30a53d7..c352530 100644
+--- a/TJAPlayer3/Stages/11.Heya/CStageHeya.cs
++++ b/TJAPlayer3/Stages/11.Heya/CStageHeya.cs
+@@ -6,7 +6,7 @@ using System.Threading.Tasks;
+ using System.Drawing;
+ using FDK;
+ using SlimDX.DirectInput;
+-using static TJAPlayer3.CActSelect�ȃ��X�g;
++using static TJAPlayer3.CActSelect曲リスト;
  
-         private Lua LuaScript;
-+#if BROWSER
-+        private BrowserLuaBG _browserLua;
-+#endif
- 
-         private LuaFunction LuaSetConstValues;
-         private LuaFunction LuaUpdateValues;
-@@ -80,6 +83,18 @@ namespace TJAPlayer3
- 
-             if (!File.Exists(filePath)) return;
- 
-+#if BROWSER
-+            _browserLua = new BrowserLuaBG(new ScriptBGFunc(Textures, Path.GetDirectoryName(filePath)));
-+            try
-+            {
-+                if (File.Exists("BGScriptAPI.lua"))
-+                    _browserLua.DoString(File.ReadAllText("BGScriptAPI.lua", Encoding.UTF8), "BGScriptAPI.lua");
-+                _browserLua.DoString(File.ReadAllText(filePath, Encoding.UTF8), Path.GetFileName(filePath));
-+                _browserLua.SetConstValues(TJAPlayer3.ConfigIni.nPlayerCount, TJAPlayer3.P1IsBlue());
-+            }
-+            catch (Exception ex) { Console.Error.WriteLine("[ScriptBG] " + ex.Message); }
-+            return;
-+#endif
-             LuaScript = new Lua();
-             LuaScript.State.Encoding = Encoding.UTF8;
- 
-@@ -119,6 +134,10 @@ namespace TJAPlayer3
- 
-             Textures.Clear();
- 
-+#if BROWSER
-+            _browserLua?.Dispose();
-+            _browserLua = null;
-+#endif
-             LuaScript?.Dispose();
- 
-             LuaSetConstValues?.Dispose();
-@@ -132,6 +151,10 @@ namespace TJAPlayer3
- 
-         public void ClearIn(int player)
+ namespace TJAPlayer3
+ {
+@@ -14,22 +14,22 @@ namespace TJAPlayer3
+     {
+         public CStageHeya()
          {
-+#if BROWSER
-+            _browserLua?.CallInt("clearIn", player);
-+            return;
-+#endif
-             if (LuaScript == null) return;
-             try
-             {
-@@ -145,6 +168,10 @@ namespace TJAPlayer3
+-            base.e�X�e�[�WID = E�X�e�[�W.Heya;
+-            base.e�t�F�[�YID = CStage.E�t�F�[�Y.����_�ʏ���;
++            base.eステージID = Eステージ.Heya;
++            base.eフェーズID = CStage.Eフェーズ.共通_通常状態;
+ 
+-            base.list�qActivities.Add(this.actFOtoTitle = new CActFIFOBlack());
++            base.list子Activities.Add(this.actFOtoTitle = new CActFIFOBlack());
+ 
+-            base.list�qActivities.Add(this.PuchiChara = new PuchiChara());
++            base.list子Activities.Add(this.PuchiChara = new PuchiChara());
          }
-         public void ClearOut(int player)
+ 
+ 
+-        public override void On������()
++        public override void On活性化()
          {
-+#if BROWSER
-+            _browserLua?.CallInt("clearOut", player);
-+            return;
-+#endif
-             if (LuaScript == null) return;
-             try
-             {
-@@ -158,6 +185,10 @@ namespace TJAPlayer3
+-            if (base.b���������Ă�)
++            if (base.b活性化してる)
+                 return;
+ 
+-            base.e�t�F�[�YID = CStage.E�t�F�[�Y.����_�ʏ���;
+-            this.e�t�F�[�h�A�E�g�������̖߂�l = E�߂�l.�p��;
++            base.eフェーズID = CStage.Eフェーズ.共通_通常状態;
++            this.eフェードアウト完了時の戻り値 = E戻り値.継続;
+ 
+             ctDonchan_In = new CCounter();
+             ctDonchan_Normal = new CCounter(0, TJAPlayer3.Tx.SongSelect_Donchan_Normal.Length - 1, 1000 / 45, TJAPlayer3.Timer);
+@@ -66,7 +66,7 @@ namespace TJAPlayer3
+             this.ttkDanTitles = new TitleTextureKey[amount];
+ 
+             // Silver Shinjin (default rank) always avaliable by default
+-            this.ttkDanTitles[0] = new TitleTextureKey("�V�l", this.pfHeyaFont, Color.White, Color.Black, 1000);
++            this.ttkDanTitles[0] = new TitleTextureKey("新人", this.pfHeyaFont, Color.White, Color.Black, 1000);
+ 
+             int idx = 1;
+             if (TJAPlayer3.NamePlateConfig.data.DanTitles[iPlayer] != null)
+@@ -92,7 +92,7 @@ namespace TJAPlayer3
+             this.ttkTitles = new TitleTextureKey[amount];
+ 
+             // Wood shojinsha (default title) always avaliable by default
+-            this.ttkTitles[0] = new TitleTextureKey("���S��", this.pfHeyaFont, Color.Black, Color.Transparent, 1000);
++            this.ttkTitles[0] = new TitleTextureKey("初心者", this.pfHeyaFont, Color.Black, Color.Transparent, 1000);
+ 
+             idx = 1;
+             if (TJAPlayer3.NamePlateConfig.data.NamePlateTitles[iPlayer] != null)
+@@ -118,30 +118,30 @@ namespace TJAPlayer3
+ 
+             this.PuchiChara.IdleAnimation();
+ 
+-            base.On������();
++            base.On活性化();
          }
-         public void Init()
+ 
+-        public override void On�񊈐���()
++        public override void On非活性化()
          {
-+#if BROWSER
-+            _browserLua?.CallVoid("init");
-+            return;
-+#endif
-             if (LuaScript == null) return;
-             try
-             {
-@@ -174,6 +205,10 @@ namespace TJAPlayer3
+-            base.On�񊈐���();
++            base.On非活性化();
          }
-         public void Update()
+ 
+-        public override void OnManaged���\�[�X�̍쐬()
++        public override void OnManagedリソースの作成()
          {
-+#if BROWSER
-+            if (_browserLua != null) { _browserLua.UpdateValues(TJAPlayer3.FPS.DeltaTime, TJAPlayer3.FPS.n現在のFPS, TJAPlayer3.stage演奏ドラム画面?.bIsAlreadyCleared ?? new bool[2], 0); _browserLua.CallVoid("update"); }
-+            return;
-+#endif
-             if (LuaScript == null) return;
-             try
-             {
-@@ -202,6 +237,10 @@ namespace TJAPlayer3
+-            base.OnManaged���\�[�X�̍쐬();
++            base.OnManagedリソースの作成();
          }
-         public void Draw()
+ 
+-        public override void OnManaged���\�[�X�̉��()
++        public override void OnManagedリソースの解放()
          {
-+#if BROWSER
-+            _browserLua?.CallVoid("draw");
-+            return;
-+#endif
-             if (LuaScript == null) return;
-             try
+-            base.OnManaged���\�[�X�̉��();
++            base.OnManagedリソースの解放();
+         }
+ 
+-        public override int On�i�s�`��()
++        public override int On進行描画()
+         {
+-            ctDonchan_Normal.t�i�sLoop();
+-            ctDonchan_In.t�i�s();
++            ctDonchan_Normal.t進行Loop();
++            ctDonchan_In.t進行();
+ 
+-            TJAPlayer3.Tx.Heya_Background.t2D�`��(TJAPlayer3.app.Device, 0, 0);
++            TJAPlayer3.Tx.Heya_Background.t2D描画(TJAPlayer3.app.Device, 0, 0);
+ 
+             #region [Menus display]
+ 
+@@ -149,7 +149,7 @@ namespace TJAPlayer3
+ 
+             for (int i = 0; i < this.ttkMainMenuOpt.Length; i++)
              {
+-                CTexture tmpTex = TJAPlayer3.stage�I��.act�ȃ��X�g.ResolveTitleTexture(this.ttkMainMenuOpt[i]);
++                CTexture tmpTex = TJAPlayer3.stage選曲.act曲リスト.ResolveTitleTexture(this.ttkMainMenuOpt[i]);
+ 
+                 if (iCurrentMenu != -1 || iMainMenuCurrent != i)
+                 {
+@@ -162,8 +162,8 @@ namespace TJAPlayer3
+                     TJAPlayer3.Tx.Heya_Side_Menu.color4 = Color.White;
+                 }
+ 
+-                TJAPlayer3.Tx.Heya_Side_Menu.t2D�g�嗦�l���㒆����`��(TJAPlayer3.app.Device, 164, 26 + 80 * i);
+-                tmpTex.t2D�g�嗦�l���㒆����`��(TJAPlayer3.app.Device, 164, 40 + 80 * i);
++                TJAPlayer3.Tx.Heya_Side_Menu.t2D拡大率考慮上中央基準描画(TJAPlayer3.app.Device, 164, 26 + 80 * i);
++                tmpTex.t2D拡大率考慮上中央基準描画(TJAPlayer3.app.Device, 164, 40 + 80 * i);
+             }
+ 
+             #endregion
+@@ -187,13 +187,13 @@ namespace TJAPlayer3
+                         TJAPlayer3.Tx.Heya_Center_Menu_Box_Slot.color4 = Color.White;
+                     }
+ 
+-                    TJAPlayer3.Tx.Heya_Center_Menu_Box_Slot.t2D�g�嗦�l���㒆����`��(TJAPlayer3.app.Device, 620 + 302 * i, 200);
++                    TJAPlayer3.Tx.Heya_Center_Menu_Box_Slot.t2D拡大率考慮上中央基準描画(TJAPlayer3.app.Device, 620 + 302 * i, 200);
+ 
+                     int puriColumn = pos % 5;
+                     int puriRow = pos / 5;
+                     
+-                    TJAPlayer3.Tx.PuchiChara.t2D�g�嗦�l��������`��(TJAPlayer3.app.Device, 620 + 302 * i, 320 + (int)(PuchiChara.sineY), 
+-                        new Rectangle((PuchiChara.Counter.n���݂̒l + 2 * puriColumn) * TJAPlayer3.Skin.Game_PuchiChara[0], 
++                    TJAPlayer3.Tx.PuchiChara.t2D拡大率考慮中央基準描画(TJAPlayer3.app.Device, 620 + 302 * i, 320 + (int)(PuchiChara.sineY), 
++                        new Rectangle((PuchiChara.Counter.n現在の値 + 2 * puriColumn) * TJAPlayer3.Skin.Game_PuchiChara[0], 
+                         puriRow * TJAPlayer3.Skin.Game_PuchiChara[1], 
+                         TJAPlayer3.Skin.Game_PuchiChara[0], 
+                         TJAPlayer3.Skin.Game_PuchiChara[1]));
+@@ -225,9 +225,9 @@ namespace TJAPlayer3
+                         TJAPlayer3.Tx.Heya_Center_Menu_Box_Slot.color4 = Color.White;
+                     }
+ 
+-                    TJAPlayer3.Tx.Heya_Center_Menu_Box_Slot.t2D�g�嗦�l���㒆����`��(TJAPlayer3.app.Device, 620 + 302 * i, 200);
++                    TJAPlayer3.Tx.Heya_Center_Menu_Box_Slot.t2D拡大率考慮上中央基準描画(TJAPlayer3.app.Device, 620 + 302 * i, 200);
+ 
+-                    TJAPlayer3.Tx.Characters_Heya_Preview[pos]?.t2D�g�嗦�l��������`��(TJAPlayer3.app.Device, 620 + 302 * i, 320);
++                    TJAPlayer3.Tx.Characters_Heya_Preview[pos]?.t2D拡大率考慮中央基準描画(TJAPlayer3.app.Device, 620 + 302 * i, 320);
+ 
+                     if (TJAPlayer3.Tx.Characters_Heya_Preview[pos] != null)
+                         TJAPlayer3.Tx.Characters_Heya_Preview[pos].color4 = Color.White;
+@@ -244,7 +244,7 @@ namespace TJAPlayer3
+                 {
+                     int pos = (this.ttkDanTitles.Length * 5 + iDanTitleCurrent + i) % this.ttkDanTitles.Length;
+ 
+-                    CTexture tmpTex = TJAPlayer3.stage�I��.act�ȃ��X�g.ResolveTitleTexture(this.ttkDanTitles[pos]);
++                    CTexture tmpTex = TJAPlayer3.stage選曲.act曲リスト.ResolveTitleTexture(this.ttkDanTitles[pos]);
+ 
+                     if (i != 0)
+                     {
+@@ -262,18 +262,18 @@ namespace TJAPlayer3
+                     int danGrade = 0;
+                     if (pos > 0)
+                     {
+-                        danGrade = TJAPlayer3.NamePlateConfig.data.DanTitles[iPlayer][this.ttkDanTitles[pos].str����].clearStatus;
++                        danGrade = TJAPlayer3.NamePlateConfig.data.DanTitles[iPlayer][this.ttkDanTitles[pos].str文字].clearStatus;
+                     }
+ 
+-                    TJAPlayer3.Tx.Heya_Side_Menu.t2D�g�嗦�l���㒆����`��(TJAPlayer3.app.Device, 730 + -10 * Math.Abs(i), 340 + 70 * i);
++                    TJAPlayer3.Tx.Heya_Side_Menu.t2D拡大率考慮上中央基準描画(TJAPlayer3.app.Device, 730 + -10 * Math.Abs(i), 340 + 70 * i);
+ 
+-                    TJAPlayer3.Tx.NamePlateBase.t2D�g�嗦�l���㒆����`��(TJAPlayer3.app.Device,
++                    TJAPlayer3.Tx.NamePlateBase.t2D拡大率考慮上中央基準描画(TJAPlayer3.app.Device,
+                         718 + -10 * Math.Abs(i),
+                         331 + 70 * i,
+                         new RectangleF(0, (8 + danGrade) * 54, 220, 54));
+                     TJAPlayer3.Tx.NamePlateBase.color4 = Color.White;
+ 
+-                    tmpTex.t2D�g�嗦�l���㒆����`��(TJAPlayer3.app.Device, 730 + -10 * Math.Abs(i), 354 + 70 * i);
++                    tmpTex.t2D拡大率考慮上中央基準描画(TJAPlayer3.app.Device, 730 + -10 * Math.Abs(i), 354 + 70 * i);
+ 
+                     
+                 }
+@@ -289,7 +289,7 @@ namespace TJAPlayer3
+                 {
+                     int pos = (this.ttkTitles.Length * 5 + iTitleCurrent + i) % this.ttkTitles.Length;
+ 
+-                    CTexture tmpTex = TJAPlayer3.stage�I��.act�ȃ��X�g.ResolveTitleTexture(this.ttkTitles[pos]);
++                    CTexture tmpTex = TJAPlayer3.stage選曲.act曲リスト.ResolveTitleTexture(this.ttkTitles[pos]);
+ 
+                     if (i != 0)
+                     {
+@@ -302,24 +302,24 @@ namespace TJAPlayer3
+                         TJAPlayer3.Tx.Heya_Side_Menu.color4 = Color.White;
+                     }
+ 
+-                    TJAPlayer3.Tx.Heya_Side_Menu.t2D�g�嗦�l���㒆����`��(TJAPlayer3.app.Device, 730 + -10 * Math.Abs(i), 340 + 70 * i);
++                    TJAPlayer3.Tx.Heya_Side_Menu.t2D拡大率考慮上中央基準描画(TJAPlayer3.app.Device, 730 + -10 * Math.Abs(i), 340 + 70 * i);
+ 
+                     int iType = -1;
+ 
+                     if (TJAPlayer3.NamePlateConfig.data.NamePlateTitles[iPlayer] != null &&
+-                        TJAPlayer3.NamePlateConfig.data.NamePlateTitles[iPlayer].ContainsKey(this.ttkTitles[pos].str����))
+-                        iType = TJAPlayer3.NamePlateConfig.data.NamePlateTitles[iPlayer][this.ttkTitles[pos].str����].iType;
++                        TJAPlayer3.NamePlateConfig.data.NamePlateTitles[iPlayer].ContainsKey(this.ttkTitles[pos].str文字))
++                        iType = TJAPlayer3.NamePlateConfig.data.NamePlateTitles[iPlayer][this.ttkTitles[pos].str文字].iType;
+                     else if (pos == 0)
+                         iType = 0;
+ 
+                     if (iType >= 0 && iType < TJAPlayer3.Skin.Config_NamePlate_Ptn_Title)
+                     {
+-                        TJAPlayer3.Tx.NamePlate_Title[iType][TJAPlayer3.NamePlate.ctAnimatedNamePlateTitle.n���݂̒l % TJAPlayer3.Skin.Config_NamePlate_Ptn_Title_Boxes[iType]].t2D�g�嗦�l���㒆����`��(TJAPlayer3.app.Device,
++                        TJAPlayer3.Tx.NamePlate_Title[iType][TJAPlayer3.NamePlate.ctAnimatedNamePlateTitle.n現在の値 % TJAPlayer3.Skin.Config_NamePlate_Ptn_Title_Boxes[iType]].t2D拡大率考慮上中央基準描画(TJAPlayer3.app.Device,
+                             730 + -10 * Math.Abs(i),
+                             348 + 70 * i);
+                     } 
+ 
+-                    tmpTex.t2D�g�嗦�l���㒆����`��(TJAPlayer3.app.Device, 730 + -10 * Math.Abs(i), 354 + 70 * i);
++                    tmpTex.t2D拡大率考慮上中央基準描画(TJAPlayer3.app.Device, 730 + -10 * Math.Abs(i), 354 + 70 * i);
+ 
+                 }
+             }
+@@ -331,29 +331,29 @@ namespace TJAPlayer3
+ 
+             #region [General Don animations]
+ 
+-            if (!ctDonchan_In.b�J�n����)
++            if (!ctDonchan_In.b開始した)
+             {
+-                TJAPlayer3.Skin.soundHeyaBGM.t�Đ�����();
+-                ctDonchan_In.t�J�n(0, 180, 1.25f, TJAPlayer3.Timer);    
++                TJAPlayer3.Skin.soundHeyaBGM.t再生する();
++                ctDonchan_In.t開始(0, 180, 1.25f, TJAPlayer3.Timer);    
+             }
+ 
+             TJAPlayer3.NamePlate.tNamePlateDraw(TJAPlayer3.Skin.SongSelect_NamePlate_X[0], TJAPlayer3.Skin.SongSelect_NamePlate_Y[0] + 5, 0);
+ 
+-            #region [ �ǂ񂿂��֘A ]
++            #region [ どんちゃん関連 ]
+ 
+-            if (ctDonchan_In.n���݂̒l != 90)
++            if (ctDonchan_In.n現在の値 != 90)
+                 {
+                     float DonchanX = 0f, DonchanY = 0f;
+ 
+-                    DonchanX = (float)Math.Sin(ctDonchan_In.n���݂̒l / 2 * (Math.PI / 180)) * 200f;
+-                    DonchanY = ((float)Math.Sin((90 + (ctDonchan_In.n���݂̒l / 2)) * (Math.PI / 180)) * 150f);
++                    DonchanX = (float)Math.Sin(ctDonchan_In.n現在の値 / 2 * (Math.PI / 180)) * 200f;
++                    DonchanY = ((float)Math.Sin((90 + (ctDonchan_In.n現在の値 / 2)) * (Math.PI / 180)) * 150f);
+ 
+-                    TJAPlayer3.Tx.SongSelect_Donchan_Normal[ctDonchan_Normal.n���݂̒l].Opacity = ctDonchan_In.n���݂̒l * 2;
+-                    TJAPlayer3.Tx.SongSelect_Donchan_Normal[ctDonchan_Normal.n���݂̒l].t2D�`��(TJAPlayer3.app.Device, -200 + DonchanX, 336 - DonchanY);
++                    TJAPlayer3.Tx.SongSelect_Donchan_Normal[ctDonchan_Normal.n現在の値].Opacity = ctDonchan_In.n現在の値 * 2;
++                    TJAPlayer3.Tx.SongSelect_Donchan_Normal[ctDonchan_Normal.n現在の値].t2D描画(TJAPlayer3.app.Device, -200 + DonchanX, 336 - DonchanY);
+ 
+                     #region [PuchiChara]
+ 
+-                    this.PuchiChara.On�i�s�`��(0 + 100, 336 + 230, false);
++                    this.PuchiChara.On進行描画(0 + 100, 336 + 230, false);
+ 
+                     #endregion
+                 }
+@@ -362,42 +362,42 @@ namespace TJAPlayer3
+ 
+             #endregion
+ 
+-            #region [ �L�[�֘A ]
++            #region [ キー関連 ]
+ 
+-            if (TJAPlayer3.Input�Ǘ�.Keyboard.b�L�[�������ꂽ((int)Key.RightArrow) ||
+-                TJAPlayer3.Pad.b�����ꂽ(E�y��p�[�g.DRUMS, E�p�b�h.RBlue))
++            if (TJAPlayer3.Input管理.Keyboard.bキーが押された((int)Key.RightArrow) ||
++                TJAPlayer3.Pad.b押された(E楽器パート.DRUMS, Eパッド.RBlue))
+             {
+                 if (this.tMove(1))
+                 {
+-                    TJAPlayer3.Skin.sound�ύX��.t�Đ�����();
++                    TJAPlayer3.Skin.sound変更音.t再生する();
+                 }
+             }
+ 
+-            else if (TJAPlayer3.Input�Ǘ�.Keyboard.b�L�[�������ꂽ((int)Key.LeftArrow) ||
+-                TJAPlayer3.Pad.b�����ꂽ(E�y��p�[�g.DRUMS, E�p�b�h.LBlue))
++            else if (TJAPlayer3.Input管理.Keyboard.bキーが押された((int)Key.LeftArrow) ||
++                TJAPlayer3.Pad.b押された(E楽器パート.DRUMS, Eパッド.LBlue))
+             {
+                 if (this.tMove(-1))
+                 {
+-                    TJAPlayer3.Skin.sound�ύX��.t�Đ�����();
++                    TJAPlayer3.Skin.sound変更音.t再生する();
+                 }
+             }
+ 
+-            else if (TJAPlayer3.Input�Ǘ�.Keyboard.b�L�[�������ꂽ((int)Key.Return) ||
+-                TJAPlayer3.Pad.b�����ꂽ(E�y��p�[�g.DRUMS, E�p�b�h.LRed) ||
+-                TJAPlayer3.Pad.b�����ꂽ(E�y��p�[�g.DRUMS, E�p�b�h.RRed))
++            else if (TJAPlayer3.Input管理.Keyboard.bキーが押された((int)Key.Return) ||
++                TJAPlayer3.Pad.b押された(E楽器パート.DRUMS, Eパッド.LRed) ||
++                TJAPlayer3.Pad.b押された(E楽器パート.DRUMS, Eパッド.RRed))
+             {
+ 
+                 #region [Decide]
+ 
+-                TJAPlayer3.Skin.sound���艹.t�Đ�����();
++                TJAPlayer3.Skin.sound決定音.t再生する();
+ 
+                 // Return to main menu
+                 if (iCurrentMenu == -1 && iMainMenuCurrent == 0)
+                 {
+-                    TJAPlayer3.Skin.soundHeyaBGM.t��~����();
+-                    this.e�t�F�[�h�A�E�g�������̖߂�l = E�߂�l.�^�C�g���ɖ߂�;
+-                    this.actFOtoTitle.t�t�F�[�h�A�E�g�J�n();
+-                    base.e�t�F�[�YID = CStage.E�t�F�[�Y.����_�t�F�[�h�A�E�g;
++                    TJAPlayer3.Skin.soundHeyaBGM.t停止する();
++                    this.eフェードアウト完了時の戻り値 = E戻り値.タイトルに戻る;
++                    this.actFOtoTitle.tフェードアウト開始();
++                    base.eフェーズID = CStage.Eフェーズ.共通_フェードアウト;
+                 }
+ 
+                 else if (iCurrentMenu == -1)
+@@ -435,11 +435,11 @@ namespace TJAPlayer3
+ 
+                     if (iDanTitleCurrent > 0)
+                     {
+-                        iG = TJAPlayer3.NamePlateConfig.data.DanTitles[iPlayer][this.ttkDanTitles[iDanTitleCurrent].str����].isGold;
+-                        cs = TJAPlayer3.NamePlateConfig.data.DanTitles[iPlayer][this.ttkDanTitles[iDanTitleCurrent].str����].clearStatus;
++                        iG = TJAPlayer3.NamePlateConfig.data.DanTitles[iPlayer][this.ttkDanTitles[iDanTitleCurrent].str文字].isGold;
++                        cs = TJAPlayer3.NamePlateConfig.data.DanTitles[iPlayer][this.ttkDanTitles[iDanTitleCurrent].str文字].clearStatus;
+                     }
+ 
+-                    TJAPlayer3.NamePlateConfig.data.Dan[iPlayer] = this.ttkDanTitles[iDanTitleCurrent].str����;
++                    TJAPlayer3.NamePlateConfig.data.Dan[iPlayer] = this.ttkDanTitles[iDanTitleCurrent].str文字;
+                     TJAPlayer3.NamePlateConfig.data.DanGold[iPlayer] = iG;
+                     TJAPlayer3.NamePlateConfig.data.DanType[iPlayer] = cs;
+ 
+@@ -453,11 +453,11 @@ namespace TJAPlayer3
+ 
+                 else if (iCurrentMenu == 3)
+                 {
+-                    TJAPlayer3.NamePlateConfig.data.Title[iPlayer] = this.ttkTitles[iTitleCurrent].str����;
++                    TJAPlayer3.NamePlateConfig.data.Title[iPlayer] = this.ttkTitles[iTitleCurrent].str文字;
+ 
+                     if (TJAPlayer3.NamePlateConfig.data.NamePlateTitles[iPlayer] != null
+-                        && TJAPlayer3.NamePlateConfig.data.NamePlateTitles[iPlayer].ContainsKey(this.ttkTitles[iTitleCurrent].str����))
+-                        TJAPlayer3.NamePlateConfig.data.TitleType[iPlayer] = TJAPlayer3.NamePlateConfig.data.NamePlateTitles[iPlayer][this.ttkTitles[iTitleCurrent].str����].iType;
++                        && TJAPlayer3.NamePlateConfig.data.NamePlateTitles[iPlayer].ContainsKey(this.ttkTitles[iTitleCurrent].str文字))
++                        TJAPlayer3.NamePlateConfig.data.TitleType[iPlayer] = TJAPlayer3.NamePlateConfig.data.NamePlateTitles[iPlayer][this.ttkTitles[iTitleCurrent].str文字].iType;
+                     else if (iTitleCurrent == 0)
+                         TJAPlayer3.NamePlateConfig.data.TitleType[iPlayer] = 0;
+                     else
+@@ -474,17 +474,17 @@ namespace TJAPlayer3
+                 #endregion
+             }
+ 
+-            else if (TJAPlayer3.Input�Ǘ�.Keyboard.b�L�[�������ꂽ((int)Key.Escape))
++            else if (TJAPlayer3.Input管理.Keyboard.bキーが押された((int)Key.Escape))
+             {
+                 
+-                TJAPlayer3.Skin.sound�����.t�Đ�����();
++                TJAPlayer3.Skin.sound取消音.t再生する();
+ 
+                 if (iCurrentMenu == -1)
+                 {
+-                    TJAPlayer3.Skin.soundHeyaBGM.t��~����();
+-                    this.e�t�F�[�h�A�E�g�������̖߂�l = E�߂�l.�^�C�g���ɖ߂�;
+-                    this.actFOtoTitle.t�t�F�[�h�A�E�g�J�n();
+-                    base.e�t�F�[�YID = CStage.E�t�F�[�Y.����_�t�F�[�h�A�E�g;
++                    TJAPlayer3.Skin.soundHeyaBGM.t停止する();
++                    this.eフェードアウト完了時の戻り値 = E戻り値.タイトルに戻る;
++                    this.actFOtoTitle.tフェードアウト開始();
++                    base.eフェーズID = CStage.Eフェーズ.共通_フェードアウト;
+                 }
+                 else
+                 {
+@@ -498,25 +498,25 @@ namespace TJAPlayer3
+ 
+             #endregion
+ 
+-            switch (base.e�t�F�[�YID)
++            switch (base.eフェーズID)
+             {
+-                case CStage.E�t�F�[�Y.����_�t�F�[�h�A�E�g:
+-                    if (this.actFOtoTitle.On�i�s�`��() == 0)
++                case CStage.Eフェーズ.共通_フェードアウト:
++                    if (this.actFOtoTitle.On進行描画() == 0)
+                     {
+                         break;
+                     }
+-                    return (int)this.e�t�F�[�h�A�E�g�������̖߂�l;
++                    return (int)this.eフェードアウト完了時の戻り値;
+ 
+             }
+ 
+             return 0;
+         }
+ 
+-        public enum E�߂�l : int
++        public enum E戻り値 : int
+         {
+-            �p��,
+-            �^�C�g���ɖ߂�,
+-            �I�Ȃ���
++            継続,
++            タイトルに戻る,
++            選曲した
+         }
+ 
+         public bool bInSongPlayed;
+@@ -572,7 +572,7 @@ namespace TJAPlayer3
+         private int iPuchiCharaCount;
+         private int iCharacterCount;
+ 
+-        public E�߂�l e�t�F�[�h�A�E�g�������̖߂�l;
++        public E戻り値 eフェードアウト完了時の戻り値;
+ 
+         public CActFIFOBlack actFOtoTitle;
+     }

@@ -57,7 +57,7 @@ async function mountAssetManifest(Module) {
   const root = manifest.root || "/opentaiko";
   ensureDir(FS, root);
   window.__otkStatus.assetsTotal = files.length;
-  setStatus(`アセット読込中: 0/${files.length} (あきら Ch.'s OpenTaiko Nijiiro Skin)...`);
+  setStatus(`アセット読込中: 0/${files.length} (JpnNijiiro — Nijiiro Style)...`);
 
   const concurrency = 16;
   let idx = 0;
@@ -193,7 +193,7 @@ try {
     }
   });
 
-  setStatus("OpenTaiko 0.5.4 WASM を実行中...");
+  setStatus("OpenTaiko 0.5.2.1 WASM を実行中...");
   await runMain(config.mainAssemblyName, []);
 
   if (exports?.OpenTaikoWasm?.HostExports?.TickFrame) {
@@ -204,7 +204,7 @@ try {
       try {
         exports.OpenTaikoWasm.HostExports.TickFrame(now, dt);
       } catch (err) {
-        console.error("[TickFrame]", err, "status=", err?.status, "msg=", err?.message, "stack=", err?.stack);
+        let xmsg = ""; try { if (typeof err === "number" && runtime?.getModule) xmsg = runtime.getModule().getExceptionMessage?.(err); } catch {} console.error("[TickFrame]", err, "xmsg=", xmsg, "status=", err?.status, "msg=", err?.message, "stack=", err?.stack);
         window.__otkStatus.errors.push(String(err));
         window.__otkStatus.phase = "game_error";
         return;

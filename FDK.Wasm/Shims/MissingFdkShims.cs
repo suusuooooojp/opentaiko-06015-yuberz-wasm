@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-namespace SharpDX.Multimedia {
+namespace SlimDX.Multimedia {
     public enum WaveFormatEncoding {
         Unknown = 0, Pcm = 1, Adpcm = 2, IeeeFloat = 3, Extensible = unchecked((int)0xFFFE)
     }
@@ -43,11 +43,11 @@ namespace SharpDX.Multimedia {
     }
 }
 
-namespace SharpDX.DirectInput {
+namespace SlimDX.DirectInput {
     public static class ResultCode {
-        public static readonly SharpDX.Result InputLost = new(unchecked((int)0x8007001E));
-        public static readonly SharpDX.Result NotAcquired = new(unchecked((int)0x8007000C));
-        public static readonly SharpDX.Result Ok = SharpDX.Result.Ok;
-        public static readonly SharpDX.Result OtherApplicationHasPriority = new(unchecked((int)0x80070005));
+        public static readonly SlimDX.Result InputLost = new(unchecked((int)0x8007001E));
+        public static readonly SlimDX.Result NotAcquired = new(unchecked((int)0x8007000C));
+        public static readonly SlimDX.Result Ok = SlimDX.Result.Ok;
+        public static readonly SlimDX.Result OtherApplicationHasPriority = new(unchecked((int)0x80070005));
     }
 }

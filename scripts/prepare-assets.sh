@@ -2,54 +2,58 @@
 set -euo pipefail
 
 PORT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-OPENTAIKO_TEST="${PORT_DIR}/OpenTaiko-0.5.4/Test"
-SKIN_NAME="あきら Ch.'s OpenTaiko Nijiiro Skin"
-DEFAULT_SKIN_SRC="/workspace/downloads/akira-extracted/${SKIN_NAME}"
-SKIN_SRC="${AKIRA_SKIN_DIR:-$DEFAULT_SKIN_SRC}"
+SKIN_NAME="JpnNijiiro"
+DEFAULT_SKIN_SRC="/workspace/downloads/v052/skin-extracted/OpenTaiko1/${SKIN_NAME}"
+SKIN_SRC="${JPNNIJIIRO_SKIN_DIR:-$DEFAULT_SKIN_SRC}"
+V052_PKG="/workspace/downloads/v052/extracted/OpenTaiko/OpenTaiko0-5-2-1"
 OUT_DIR="${PORT_DIR}/dist/wwwroot/assets"
 
 if [[ ! -d "${SKIN_SRC}" ]]; then
     echo "[prepare-assets] ERROR: Skin directory not found: ${SKIN_SRC}" >&2
     exit 1
 fi
-if [[ ! -d "${OPENTAIKO_TEST}" ]]; then
-    echo "[prepare-assets] ERROR: OpenTaiko Test directory not found: ${OPENTAIKO_TEST}" >&2
-    exit 1
-fi
 
-echo "[prepare-assets] Staging assets into ${OUT_DIR} ..."
+echo "[prepare-assets] Staging OpenTaiko 0.5.2.1 + ${SKIN_NAME} assets into ${OUT_DIR} ..."
 rm -rf "${OUT_DIR}"
 mkdir -p "${OUT_DIR}/System" "${OUT_DIR}/Songs"
 
-# Core runtime files from OpenTaiko 0.5.4 Test/
-cp -f "${OPENTAIKO_TEST}/BGScriptAPI.lua" "${OUT_DIR}/BGScriptAPI.lua"
-cp -a "${OPENTAIKO_TEST}/Databases" "${OUT_DIR}/Databases"
-cp -a "${OPENTAIKO_TEST}/Global" "${OUT_DIR}/Global"
-
-# Akira Ch.'s OpenTaiko Nijiiro Skin
+# JpnNijiiro skin (太鼓シミュ配布！ modified Nijiiro Style)
 cp -a "${SKIN_SRC}" "${OUT_DIR}/System/${SKIN_NAME}"
 
-# Real bundled OpenTaiko Original songs (.tja + .ogg)
-GENRE_SRC="${OPENTAIKO_TEST}/Songs/08 OpenTaiko Original"
-GENRE_DST="${OUT_DIR}/Songs/08 OpenTaiko Original"
-mkdir -p "${GENRE_DST}"
-if [[ -f "${GENRE_SRC}/box.def" ]]; then
-    cp -f "${GENRE_SRC}/box.def" "${GENRE_DST}/box.def"
+# NamePlate.json from the user's OpenTaiko0-5-2-1 package (if available)
+if [[ -f "${V052_PKG}/NamePlate.json" ]]; then
+    cp -f "${V052_PKG}/NamePlate.json" "${OUT_DIR}/NamePlate.json"
 fi
-for song in "Startup Parade!" "Summer Overload!" "Athazagoraphobia"; do
-    if [[ -d "${GENRE_SRC}/${song}" ]]; then
-        cp -a "${GENRE_SRC}/${song}" "${GENRE_DST}/${song}"
-    fi
-done
 
-# Generate Config.ini (UTF-8, Lang=ja, PreAssetsLoading=0, default Don/Kat keys)
+# Real playable song from the user's OpenTaiko0-5-2-1 package (6ナムコオリジナル/4+1のそれぞれの未来)
+if [[ -d "${V052_PKG}/Songs/6ナムコオリジナル" ]]; then
+    cp -a "${V052_PKG}/Songs/6ナムコオリジナル" "${OUT_DIR}/Songs/6ナムコオリジナル"
+fi
+
+# Real bundled OpenTaiko Original songs (.tja + .ogg) if present
+OPENTAIKO_ORIG="${PORT_DIR}/OpenTaiko-0.5.4/Test/Songs/08 OpenTaiko Original"
+if [[ -d "${OPENTAIKO_ORIG}" ]]; then
+    GENRE_DST="${OUT_DIR}/Songs/08 OpenTaiko Original"
+    mkdir -p "${GENRE_DST}"
+    if [[ -f "${OPENTAIKO_ORIG}/box.def" ]]; then
+        cp -f "${OPENTAIKO_ORIG}/box.def" "${GENRE_DST}/box.def"
+    fi
+    for song in "Startup Parade!" "Summer Overload!" "Athazagoraphobia"; do
+        if [[ -d "${OPENTAIKO_ORIG}/${song}" ]]; then
+            cp -a "${OPENTAIKO_ORIG}/${song}" "${GENRE_DST}/${song}"
+        fi
+    done
+fi
+
+# Generate Config.ini (UTF-8, Lang=jp for OpenTaiko 0.5.2.1, PreAssetsLoading=0, default Don/Kat keys)
 cat > "${OUT_DIR}/Config.ini" <<'EOF'
 ;-------------------
-; OpenTaiko 0.5.4 WASM Configuration
+; OpenTaiko 0.5.2.1 WASM Configuration (JpnNijiiro)
 ;-------------------
 [System]
-SkinPath=あきら Ch.'s OpenTaiko Nijiiro Skin/
-Lang=ja
+Version=0.5.2
+SkinPath=JpnNijiiro/
+Lang=jp
 PreAssetsLoading=0
 WindowWidth=1280
 WindowHeight=720

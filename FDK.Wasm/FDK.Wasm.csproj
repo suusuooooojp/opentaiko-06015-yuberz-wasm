@@ -14,8 +14,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Include="../OpenTaiko-0.5.4/FDK19/コード/**/*.cs"
-             Exclude="../OpenTaiko-0.5.4/FDK19/コード/01.フレームワーク/DeviceSettings/ConversionMethods.cs;../OpenTaiko-0.5.4/FDK19/コード/01.フレームワーク/Enumeration/Enumeration9.cs;../OpenTaiko-0.5.4/FDK19/コード/03.サウンド/CSoundDeviceWASAPI.cs;../OpenTaiko-0.5.4/FDK19/コード/03.サウンド/CSoundDeviceASIO.cs;../OpenTaiko-0.5.4/FDK19/コード/05.DirectShow/CDirectShow.cs;../OpenTaiko-0.5.4/FDK19/コード/05.DirectShow/CDStoWAVFileImage.cs;../OpenTaiko-0.5.4/FDK19/コード/06.Tempo/CBeatDetect.cs"
+    <Compile Include="../OpenTaiko-0.5.2.1/FDK19/コード/**/*.cs"
+             Exclude="../OpenTaiko-0.5.2.1/FDK19/コード/01.フレームワーク/DeviceSettings/ConversionMethods.cs;../OpenTaiko-0.5.2.1/FDK19/コード/01.フレームワーク/Enumeration/Enumeration9.cs;../OpenTaiko-0.5.2.1/FDK19/コード/03.サウンド/CSoundDeviceWASAPI.cs;../OpenTaiko-0.5.2.1/FDK19/コード/03.サウンド/CSoundDeviceASIO.cs;../OpenTaiko-0.5.2.1/FDK19/コード/05.DirectShow/CDirectShow.cs;../OpenTaiko-0.5.2.1/FDK19/コード/05.DirectShow/CDStoWAVFileImage.cs;../OpenTaiko-0.5.2.1/FDK19/コード/06.Tempo/CBeatDetect.cs"
              Link="src/%(RecursiveDir)%(Filename)%(Extension)" />
     <Compile Include="WebGL2Context.cs" />
     <Compile Include="WebAudioHooks.cs" />

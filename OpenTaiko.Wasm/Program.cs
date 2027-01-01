@@ -209,7 +209,7 @@ public static partial class HostExports {
 
 internal static class Program {
     private const string AppRoot = "/opentaiko";
-    private const string SkinFontRel = "System/あきら Ch.'s OpenTaiko Nijiiro Skin/Graphics/ipag.ttf";
+    private const string SkinFontRel = "System/JpnNijiiro/Graphics/ipag.ttf";
 
     private static unsafe (bool ok, string detail) ProbeLua54() {
         try {
@@ -309,7 +309,7 @@ internal static class Program {
 
     public static void Main(string[] args) {
         Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
-        Console.WriteLine("[OpenTaiko-WASM] Starting OpenTaiko 0.5.4 + Akira Ch. Nijiiro Skin...");
+        Console.WriteLine("[OpenTaiko-WASM] Starting OpenTaiko 0.5.2.1 + JpnNijiiro (Nijiiro Style) Skin...");
 
         // 1. WebGL2
         int glCtx = WebGL2Bridge.Init("#canvas", 1, 0);
@@ -364,10 +364,10 @@ internal static class Program {
         System.Windows.Forms.Application.StartupPath = AppRoot;
         System.Windows.Forms.Application.ExecutablePath = Path.Combine(AppRoot, "OpenTaiko.exe");
 
-        HostInterop.SetHudStatus("OpenTaiko 0.5.4 を初期化中...");
+        HostInterop.SetHudStatus("OpenTaiko 0.5.2.1 を初期化中...");
         var game = new TJAPlayer3.TJAPlayer3();
         HostExports.GameInstance = game;
         game.BrowserStart();
-        HostInterop.SetHudStatus("OpenTaiko 0.5.4 — あきら Ch.'s OpenTaiko Nijiiro Skin 実行中");
+        HostInterop.SetHudStatus("OpenTaiko 0.5.2.1 — JpnNijiiro (Nijiiro Style) 実行中");
     }
 }

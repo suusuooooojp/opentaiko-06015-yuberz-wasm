@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Apply patches/opentaiko-0.5.4-browser-wasm.patch cleanly onto OpenTaiko-0.5.4/."""
+"""Apply patches/opentaiko-0.5.2.1-browser-wasm.patch cleanly onto OpenTaiko-0.5.2.1/."""
 import pathlib
 import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-REPO = ROOT / "OpenTaiko-0.5.4"
-PATCH = ROOT / "patches" / "opentaiko-0.5.4-browser-wasm.patch"
+REPO = ROOT / "OpenTaiko-0.5.2.1"
+PATCH = ROOT / "patches" / "opentaiko-0.5.2.1-browser-wasm.patch"
 
 if not REPO.is_dir():
     sys.exit(f"[apply-patches] Missing source directory: {REPO} (run scripts/fetch-sources.sh first)")
