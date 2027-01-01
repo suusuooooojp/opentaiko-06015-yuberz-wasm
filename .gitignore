@@ -4,7 +4,7 @@ native/src/
 native/build/
 native/lib/
 dist/
-assets/
+/assets/
 **/bin/
 **/obj/
 downloads/

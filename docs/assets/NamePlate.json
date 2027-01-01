@@ -1,0 +1,51 @@
+﻿{
+  "name": [
+    "太鼓シミュ配布！",
+    "かっちゃん"
+  ],
+  "title": [
+    "配布するぜ！",
+    "かっちゃん"
+  ],
+  "dan": [
+    "達人",
+    "初段"
+  ],
+  "danGold": [
+    true,
+    false
+  ],
+  "danType": [
+    1,
+    0
+  ],
+  "titleType": [
+    2,
+    0
+  ],
+  "puchiChara": [
+    104,
+    11
+  ],
+  "medals": [
+    0,
+    0
+  ],
+  "character": [
+    0,
+    0
+  ],
+  "danTitles": [
+    {
+      "達人": {
+        "isGold": true,
+        "clearStatus": 2
+      }
+    },
+    null
+  ],
+  "namePlateTitles": [
+    null,
+    null
+  ]
+}
