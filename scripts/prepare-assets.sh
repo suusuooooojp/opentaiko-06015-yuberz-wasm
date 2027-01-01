@@ -3,9 +3,10 @@ set -euo pipefail
 
 PORT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SKIN_NAME="JpnNijiiro"
-DEFAULT_SKIN_SRC="/workspace/downloads/v052/skin-extracted/OpenTaiko1/${SKIN_NAME}"
+DEFAULT_SKIN_SRC="/workspace/downloads/otk052/skin-extracted/OpenTaiko1/${SKIN_NAME}"
 SKIN_SRC="${JPNNIJIIRO_SKIN_DIR:-$DEFAULT_SKIN_SRC}"
-V052_PKG="/workspace/downloads/v052/extracted/OpenTaiko/OpenTaiko0-5-2-1"
+OTK_ROOT="${OTK052_ROOT:-/workspace/downloads/otk052/extracted/OpenTaiko}"
+V052_PKG="${OTK_ROOT}/OpenTaiko0-5-2-1"
 OUT_DIR="${PORT_DIR}/dist/wwwroot/assets"
 
 if [[ ! -d "${SKIN_SRC}" ]]; then
@@ -15,37 +16,29 @@ fi
 
 echo "[prepare-assets] Staging OpenTaiko 0.5.2.1 + ${SKIN_NAME} assets into ${OUT_DIR} ..."
 rm -rf "${OUT_DIR}"
-mkdir -p "${OUT_DIR}/System" "${OUT_DIR}/Songs"
+mkdir -p "${OUT_DIR}/System" "${OUT_DIR}/Songs" "${OUT_DIR}/Fonts"
 
 # JpnNijiiro skin (太鼓シミュ配布！ modified Nijiiro Style)
 cp -a "${SKIN_SRC}" "${OUT_DIR}/System/${SKIN_NAME}"
 
-# NamePlate.json from the user's OpenTaiko0-5-2-1 package (if available)
+# Bundled .otf fonts from the distribution package
+for otf in "FOT-大江戸勘亭流 Std E.otf" "DF-MaruGothic-Pro-5.otf"; do
+    if [[ -f "${OTK_ROOT}/${otf}" ]]; then
+        cp -f "${OTK_ROOT}/${otf}" "${OUT_DIR}/Fonts/${otf}"
+    fi
+done
+
+# NamePlate.json from the OpenTaiko0-5-2-1 package
 if [[ -f "${V052_PKG}/NamePlate.json" ]]; then
     cp -f "${V052_PKG}/NamePlate.json" "${OUT_DIR}/NamePlate.json"
 fi
 
-# Real playable song from the user's OpenTaiko0-5-2-1 package (6ナムコオリジナル/4+1のそれぞれの未来)
-if [[ -d "${V052_PKG}/Songs/6ナムコオリジナル" ]]; then
-    cp -a "${V052_PKG}/Songs/6ナムコオリジナル" "${OUT_DIR}/Songs/6ナムコオリジナル"
+# Songs from the OpenTaiko0-5-2-1 package (0段位道場/達人, 6ナムコオリジナル/4+1のそれぞれの未来, all genre box.def)
+if [[ -d "${V052_PKG}/Songs" ]]; then
+    cp -a "${V052_PKG}/Songs/." "${OUT_DIR}/Songs/"
 fi
 
-# Real bundled OpenTaiko Original songs (.tja + .ogg) if present
-OPENTAIKO_ORIG="${PORT_DIR}/OpenTaiko-0.5.4/Test/Songs/08 OpenTaiko Original"
-if [[ -d "${OPENTAIKO_ORIG}" ]]; then
-    GENRE_DST="${OUT_DIR}/Songs/08 OpenTaiko Original"
-    mkdir -p "${GENRE_DST}"
-    if [[ -f "${OPENTAIKO_ORIG}/box.def" ]]; then
-        cp -f "${OPENTAIKO_ORIG}/box.def" "${GENRE_DST}/box.def"
-    fi
-    for song in "Startup Parade!" "Summer Overload!" "Athazagoraphobia"; do
-        if [[ -d "${OPENTAIKO_ORIG}/${song}" ]]; then
-            cp -a "${OPENTAIKO_ORIG}/${song}" "${GENRE_DST}/${song}"
-        fi
-    done
-fi
-
-# Generate Config.ini (UTF-8, Lang=jp for OpenTaiko 0.5.2.1, PreAssetsLoading=0, default Don/Kat keys)
+# Generate Config.ini (UTF-8, Lang=jp for OpenTaiko 0.5.2.1, SoundDeviceType=0, bundled .otf fonts)
 cat > "${OUT_DIR}/Config.ini" <<'EOF'
 ;-------------------
 ; OpenTaiko 0.5.2.1 WASM Configuration (JpnNijiiro)
@@ -61,15 +54,15 @@ FullScreen=0
 VSyncWait=0
 EnableCountDownTimer=1
 SendDiscordPlayingInformation=0
-FontName=IPAGothic
-BoxFontName=IPAGothic
+FontName=FOT-大江戸勘亭流 Std E
+BoxFontName=ＤＦ太丸ゴシック体 Pro-5
 TJAPath=./Songs/
 AutoPlay=0
 FastRender=1
 ShowDebugStatus=0
 UseLivePlay=0
 PlaySpeed=20
-SoundDeviceType=3
+SoundDeviceType=0
 BGAlpha=100
 
 [Log]

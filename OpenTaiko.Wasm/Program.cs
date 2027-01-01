@@ -352,12 +352,29 @@ internal static class Program {
             return;
         }
 
-        // Preload Japanese skin font (ipag.ttf) into System.Drawing.FontCache
-        string fontPath = Path.Combine(AppRoot, SkinFontRel);
-        if (File.Exists(fontPath)) {
-            System.Drawing.FontCache.LoadFile(fontPath);
-        } else {
-            Console.WriteLine($"[OpenTaiko-WASM] Font not found at {fontPath}");
+        // Preload bundled .otf fonts into System.Drawing.FontCache with Japanese aliases
+        var fontSpecs = new (string rel, string[] aliases)[] {
+            ("Fonts/FOT-大江戸勘亭流 Std E.otf", new[] { "FOT-大江戸勘亭流 Std E", "FOT-OedoKanteiryu Std E", "OedoKanteiryu" }),
+            ("Fonts/DF-MaruGothic-Pro-5.otf", new[] { "ＤＦ太丸ゴシック体 Pro-5", "DF太丸ゴシック体 Pro-5", "DFMaruGothic-Pro-5", "DF-MaruGothic-Pro-5", "DFP太丸ゴシック体 Pro-5" }),
+        };
+        int loadedFonts = 0;
+        foreach (var (rel, aliases) in fontSpecs) {
+            string p = Path.Combine(AppRoot, rel);
+            if (File.Exists(p)) {
+                var tf = System.Drawing.FontCache.LoadFile(p);
+                if (tf != null) {
+                    foreach (var alias in aliases)
+                        System.Drawing.FontCache.Register(alias, tf);
+                    loadedFonts++;
+                }
+            } else {
+                Console.WriteLine($"[OpenTaiko-WASM] Font not found at {p}");
+            }
+        }
+        if (loadedFonts == 0) {
+            string fallbackPath = Path.Combine(AppRoot, SkinFontRel);
+            if (File.Exists(fallbackPath))
+                System.Drawing.FontCache.LoadFile(fallbackPath);
         }
 
         Directory.SetCurrentDirectory(AppRoot);

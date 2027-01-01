@@ -216,8 +216,14 @@ async function run() {
           const sstep = globalThis.__songStep++;
           if (sstep === 0) await shot("songselect_initial.png");
           if (gs.currentKind === "BOX") {
-            await sendKey("Enter", "Enter", 13);
-            await sleep(3500);
+            const name = gs.currentSong || "";
+            if (name.includes("ナムコ") || (gs.childCount && gs.childCount > 1)) {
+              await sendKey("Enter", "Enter", 13);
+              await sleep(3500);
+            } else {
+              await sendKey("ArrowRight", "ArrowRight", 39);
+              await sleep(700);
+            }
           } else if (gs.currentKind === "BACKBOX" || gs.currentKind === "RANDOM") {
             await sendKey("ArrowRight", "ArrowRight", 39);
             await sleep(900);

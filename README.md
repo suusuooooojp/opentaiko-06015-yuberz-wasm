@@ -6,9 +6,9 @@
 
 ## 構成
 
-- `FDK.Wasm/` — Direct3D9/SlimDX/WinForms/System.Drawing の WebGL2 / SkiaSharp / HarfBuzzSharp / Web Audio シム層
+- `FDK.Wasm/` — Direct3D9/SlimDX/SharpDX/WinForms/System.Drawing の WebGL2 / SkiaSharp / HarfBuzzSharp / Web Audio シム層
 - `OpenTaiko.Core.Wasm/` — `OpenTaiko-0.5.2.1/TJAPlayer3` を `BuildingAsLibrary=true` でコンパイル
-- `OpenTaiko.Wasm/` — WASM ホスト、`wwwroot/index.html`, `wwwroot/style.css`, `wwwroot/webaudio-bridge.js`
+- `OpenTaiko.Wasm/` — WASM ホスト、`wwwroot/index.html`, `wwwroot/style.css`, `wwwroot/webaudio-bridge.js`（同梱 `.otf` 2 種 `FOT-大江戸勘亭流 Std E.otf` / `DF-MaruGothic-Pro-5.otf` を `FontCache` にプリロード）
 - `native/` — `webgl2_bridge.c`, `skia_compat.cpp`, `ldo_wasm.cpp`, `lmdb_probe.c`
 - `patches/opentaiko-0.5.2.1-browser-wasm.patch` — `OpenTaiko-0.5.2.1` に対する最小限の `#if BROWSER` パッチ（`--ignore-space-at-eol`）
 - `scripts/` — 環境構築・ソース取得・パッチ適用・ネイティブビルド・WASM ビルド・アセット準備・ローカル配信・ヘッドレス検証スクリプト
@@ -22,7 +22,7 @@
 python3 ./scripts/apply-patches.py
 ./scripts/build-native.sh
 ./scripts/build-wasm.sh
-# JpnNijiiro スキンを展開した状態で実行
+# JpnNijiiro スキンおよび配布パッケージ（同梱 .otf 2 種 / NamePlate.json / Songs/）を展開した状態で実行
 ./scripts/prepare-assets.sh
 ```
 
@@ -35,7 +35,7 @@ docker build -t opentaiko-0521-wasm .
 ## ヘッドレス検証
 
 ```bash
-node scripts/verify-headless.mjs dist/wwwroot /tmp/otk-verify 140000 --play
+node scripts/verify-headless.mjs dist/wwwroot /tmp/otk052-verify 180000 --play
 ```
 
 ## 操作キー（デフォルト `[DrumsKeyAssign]`）
